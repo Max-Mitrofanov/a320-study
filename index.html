@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="A320 Study">
-  <title>A320 Study v1.3</title>
+  <title>A320 Study v1.3.1</title>
   <style>
     :root{
       color-scheme:dark;
@@ -91,25 +91,65 @@
     footer{padding:14px 0 28px}
     @media(max-width:820px){.split,.split.equal,.grid2{grid-template-columns:1fr}section{padding:18px}main{padding:14px}header{padding-top:18px}}
     @media print{body,section{background:#fff;color:#000}nav,button,input,select,.langswitch{display:none}section{break-inside:avoid}.muted,small{color:#555}}
+
+    .aoa-layout,.over-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .pfd-card{background:#111923;border:1px solid var(--line);border-radius:16px;padding:18px}
+    .pfd-tape{position:relative;width:150px;height:390px;background:#474e57;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);margin:auto;overflow:hidden}
+    .pfd-tape .tick{position:absolute;left:20px;right:70px;height:0;border-top:2px solid rgba(255,255,255,.95)}
+    .pfd-tape .tick span{position:absolute;left:-4px;top:-18px;transform:translateX(-100%);font-size:17px;color:#fff}
+    .pfd-band{position:absolute;right:18px;width:24px;border-radius:2px}
+    .pfd-band.red{background:#e52323}
+    .pfd-band.amber{background:#efb703}
+    .pfd-stripes{position:absolute;right:18px;width:24px}
+    .pfd-stripes .s{position:absolute;right:0;width:24px;height:8px;background:#efb703;border-radius:1px}
+    .pfd-pointer{position:absolute;left:-2px;width:0;height:0;border-top:15px solid transparent;border-bottom:15px solid transparent;border-left:0;border-right:22px solid #efc200;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+    .pfd-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+    .pfd-labels{display:grid;gap:16px}
+    .callout h3{margin:0;font-size:34px;line-height:1;color:#fff}
+    .callout h4{margin:0 0 6px;font-size:18px}
+    .callout p{margin:0;color:var(--muted)}
+    .callout.amber h4{color:#cc8b00}
+    .callout.red h4{color:#e52323}
+    .over-sideband{position:absolute;right:18px;width:24px;border-radius:2px}
+    .over-sideband.amber{background:#efb703}
+    .over-sideband.red{background:#e52323}
+    .centered{display:grid;place-items:center}
+    .fdref{font-size:11px;fill:#ffffff}
+    @media(max-width:820px){.aoa-layout,.over-layout{grid-template-columns:1fr}.pfd-labels{grid-template-columns:1fr}}
+
+    /* Navigation and installation controls */
+    html{scroll-behavior:smooth}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+    .contact-note{display:block;margin:10px 0 14px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+    .install-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}
+    #installHelp{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#203e53;border-color:#79d5ff;font-weight:650;min-height:48px}
+    #installHelp[hidden],#installInstructions[hidden],#backTop[hidden]{display:none!important}
+    #installInstructions{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:14px}
+    #installInstructions ol{padding-left:22px;margin:8px 0}
+    #backTop{position:fixed;right:max(16px,calc(env(safe-area-inset-right) + 12px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));width:54px;height:54px;z-index:100;display:grid;place-items:center;border-radius:50%;background:#203e53;border:1px solid #79d5ff;color:#fff;box-shadow:0 4px 18px #0008;padding:0;touch-action:manipulation}
+    #backTop svg{width:24px;height:24px;pointer-events:none}
+    @media(max-width:500px){main{padding-bottom:90px}.langswitch{gap:6px}.install-top{align-items:stretch}.install-top #installHelp{width:100%}}
+    @media print{#backTop,.install-top,#installInstructions{display:none!important}}
   </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="eyebrow">A320 Family · Interactive study guide · v1.3</div>
+  <header id="pageTop">
+    <div class="eyebrow">A320 Family · Interactive study guide · v1.3.1</div>
     <h1 data-i18n="title">Flight Envelope Protections & Autoflight</h1>
     <p data-i18n="subtitle">Интерактивный конспект для подготовки к техническому интервью.</p>
     <small data-i18n="disclaimer">Учебное веб‑приложение. Модели иллюстрируют логику работы систем и не заменяют FCOM/FCTM/QRH/SOP. Числа приведены для распространённых стандартов семейства A320 и могут отличаться по effectivity.</small>
+    <small class="contact-note"><span data-i18n="feedback">По всем замечаниям и предложениям пишите на почту:</span> <a href="mailto:mvmitrofanov17@gmail.com">mvmitrofanov17@gmail.com</a></small>
+    <div class="install-top"><button id="installHelp" type="button" aria-expanded="false" aria-controls="installInstructions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v8m-4-4h8M10 18h4"/></svg><span data-i18n="installBtn">Добавить на домашний экран</span></button></div>
+    <div id="installInstructions" class="installhelp" hidden data-i18n="installHelpHtml"></div>
     <div class="appbar">
       <small id="offlineStatus" role="status">Проверка офлайн-доступа…</small>
       <div class="langswitch">
         <small data-i18n="language">Language</small>
         <button class="langbtn" id="langRu">RU</button>
         <button class="langbtn" id="langEn">ENG</button>
-        <button id="installHelp" aria-expanded="false" data-i18n="installBtn">Установка на экран</button>
       </div>
     </div>
-    <div id="installInstructions" class="installhelp" hidden data-i18n="installHelpHtml"></div>
     <nav>
       <a href="#bank" data-i18n="nav.bank">Bank</a>
       <a href="#pitch" data-i18n="nav.pitch">Pitch / Load</a>
@@ -219,32 +259,45 @@
     <div class="eyebrow">03 / Angle of attack</div>
     <h2 data-i18n="aoa.title">High AOA Protection + Speed Scale</h2>
     <div class="split">
-      <div>
-        <svg class="instrument" viewBox="0 0 360 170" role="img" aria-label="aoa curve">
-          <path d="M35 140H336M35 140V18" stroke="#a9bdcb" fill="none"/>
-          <path d="M38 129Q145 65 207 38Q255 16 296 64Q316 87 325 107" stroke="#79d5ff" fill="none" stroke-width="3"/>
-          <path d="M156 140V79M220 140V47M270 140V77" stroke="#ffcd75" stroke-dasharray="4 4"/>
-          <text x="156" y="158" text-anchor="middle" font-size="11" fill="#ffcd75">α PROT</text>
-          <text x="220" y="158" text-anchor="middle" font-size="11" fill="#ffcd75">α MAX</text>
-          <text x="272" y="158" text-anchor="middle" font-size="11" fill="#ff9b91">STALL</text>
-          <text x="20" y="18" fill="#a9bdcb" font-size="12">CL</text>
-          <circle id="aoaDot" cx="120" cy="92" r="6" fill="#67e3aa"/>
-          <text x="333" y="170" text-anchor="end" fill="#a9bdcb" font-size="11">AOA →</text>
-        </svg>
-        <div class="speedtape" id="aoaTape">
-          <div class="speed-track"></div>
-          <div class="tick" style="left:20%"><div class="lbl">VLS<br>160</div></div>
-          <div class="tick" style="left:42%"><div class="lbl">α PROT<br>145</div></div>
-          <div class="tick" style="left:55%"><div class="lbl">α MAX<br>133</div></div>
-          <div class="tick" style="left:70%"><div class="lbl">STALL<br>118</div></div>
-          <div class="slider-dot" id="aoaSpeedDot" style="left:10%"></div>
+      <div class="aoa-layout">
+        <div>
+          <svg class="instrument" viewBox="0 0 360 170" role="img" aria-label="aoa curve">
+            <path d="M35 140H336M35 140V18" stroke="#a9bdcb" fill="none"/>
+            <path d="M38 129Q145 65 207 38Q255 16 296 64Q316 87 325 107" stroke="#79d5ff" fill="none" stroke-width="3"/>
+            <path d="M156 140V79M220 140V47M270 140V77" stroke="#ffcd75" stroke-dasharray="4 4"/>
+            <text x="156" y="158" text-anchor="middle" font-size="11" fill="#ffcd75">α PROT</text>
+            <text x="220" y="158" text-anchor="middle" font-size="11" fill="#ffcd75">α MAX</text>
+            <text x="272" y="158" text-anchor="middle" font-size="11" fill="#ff9b91">STALL</text>
+            <text x="20" y="18" fill="#a9bdcb" font-size="12">CL</text>
+            <circle id="aoaDot" cx="120" cy="92" r="6" fill="#67e3aa"/>
+            <text x="333" y="170" text-anchor="end" fill="#a9bdcb" font-size="11">AOA →</text>
+          </svg>
+          <p class="muted mini" data-i18n="aoa.note">На этой модели ползунок скорости «скользит» по шкале при увеличении AOA, чтобы наглядно показать приближение к VLS, α PROT, α MAX и stall. Это учебная визуализация, а не реальный алгоритм FAC/ELAC.</p>
         </div>
-        <div class="legend mini">
-          <span><i class="swatch" style="background:var(--green)"></i><span data-i18n="aoa.legend1">Текущая условная скорость</span></span>
-          <span><i class="swatch" style="background:var(--amber)"></i><span data-i18n="aoa.legend2">Пороговые маркеры</span></span>
+        <div class="pfd-card">
+          <div class="pfd-tape" id="aoaPfdTape">
+            <div id="aoaPointer" class="pfd-pointer" style="top:98px"></div>
+            <div class="tick" style="top:16px"><span>160</span></div>
+            <div class="tick" style="top:86px"><span>150</span></div>
+            <div class="tick" style="top:156px"><span>140</span></div>
+            <div class="tick" style="top:226px"><span>130</span></div>
+            <div class="tick" style="top:296px"><span>120</span></div>
+            <div class="tick" style="top:336px"><span>110</span></div>
+            <div class="tick" style="top:376px"><span>100</span></div>
+            <div id="aoaVlsBar" class="pfd-band amber" style="top:148px;height:78px"></div>
+            <div id="aoaProtStripes" class="pfd-stripes"></div>
+            <div id="aoaMaxBand" class="pfd-band red" style="top:294px;height:84px"></div>
+          </div>
+          <div class="pfd-caption" data-i18n="aoa.tapeCaption">Условная шкала PFD скорости</div>
         </div>
       </div>
       <div class="controls">
+        <label for="aoaLaw" data-i18n="aoa.law">Вариант закона управления</label>
+        <select id="aoaLaw">
+          <option value="normal" data-i18n="aoa.law1">Normal Law</option>
+          <option value="altred" data-i18n="aoa.law2">Alternate Law — reduced protections</option>
+          <option value="altnone" data-i18n="aoa.law3">Alternate Law — without reduced protections</option>
+        </select>
         <label for="aoaStage" data-i18n="aoa.stage">Исходное состояние</label>
         <select id="aoaStage">
           <option value="normal" data-i18n="aoa.stage1">Ниже α PROT</option>
@@ -257,11 +310,15 @@
         <div class="readout" id="aoaStatus"></div>
         <div class="refgrid">
           <div><b id="aoaSpeedRead">171 kt</b><small data-i18n="aoa.speedRead">Speed on scale</small></div>
-          <div><b>AP OFF</b><small data-i18n="aoa.apoff">AP disconnect near α PROT + 1° on classic standard</small></div>
-          <div><b>45°</b><small data-i18n="aoa.bank">Bank limit during α PROT</small></div>
-          <div><b>SBK RETRACT</b><small data-i18n="aoa.sbk">Speedbrakes retract</small></div>
+          <div><b id="aoaKey1">AP OFF</b><small id="aoaKey1Text" data-i18n="aoa.apoff">AP disconnect near α PROT + 1° on classic standard</small></div>
+          <div><b id="aoaKey2">45°</b><small id="aoaKey2Text" data-i18n="aoa.bank">Bank limit during α PROT</small></div>
+          <div><b id="aoaKey3">SBK RETRACT</b><small id="aoaKey3Text" data-i18n="aoa.sbk">Speedbrakes retract</small></div>
         </div>
-        <p class="muted" data-i18n="aoa.note">На этой модели ползунок скорости «скользит» по шкале при увеличении AOA, чтобы наглядно показать приближение к VLS, α PROT, α MAX и stall. Это учебная визуализация, а не реальный алгоритм FAC/ELAC.</p>
+        <div class="pfd-labels">
+          <div class="callout"><h4>VLS</h4><p id="aoaCallVls">Lowest Selectable Speed</p></div>
+          <div class="callout amber"><h4 id="aoaCallProtTitle">Vα PROT</h4><p id="aoaCallProt">Скорость, соответствующая углу атаки начала защиты.</p></div>
+          <div class="callout red"><h4 id="aoaCallMaxTitle">Vα MAX</h4><p id="aoaCallMax">Скорость, соответствующая максимально допустимому углу атаки в рамках защиты.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -312,30 +369,46 @@
     <div class="eyebrow">05 / High speed</div>
     <h2 data-i18n="over.title">Overspeed + Speed Scale</h2>
     <div class="split equal">
-      <div>
-        <div class="speedtape-vert" id="overTape">
-          <div class="v-track"></div>
-          <div class="v-tick" style="bottom:248px"><div class="lbl">AP OFF<br>365</div></div>
-          <div class="v-tick" style="bottom:214px"><div class="lbl">HSP<br>356</div></div>
-          <div class="v-tick" style="bottom:190px"><div class="lbl">OVSPD<br>354</div></div>
-          <div class="v-tick" style="bottom:146px"><div class="lbl">VMO<br>350</div></div>
-          <div class="v-dot" id="overDot" style="bottom:120px"></div>
+      <div class="over-layout">
+        <div class="pfd-card centered">
+          <div class="pfd-tape" id="overPfdTape">
+            <div id="overPointer" class="pfd-pointer" style="top:220px"></div>
+            <div class="tick" style="top:56px"><span>370</span></div>
+            <div class="tick" style="top:116px"><span>360</span></div>
+            <div class="tick" style="top:176px"><span>350</span></div>
+            <div class="tick" style="top:236px"><span>340</span></div>
+            <div class="tick" style="top:296px"><span>330</span></div>
+            <div id="overAmber" class="over-sideband amber" style="top:176px;height:36px"></div>
+            <div id="overRed" class="over-sideband red" style="top:58px;height:154px"></div>
+          </div>
+          <div class="pfd-caption" data-i18n="over.tapeCaption">Условная шкала PFD скорости</div>
         </div>
-        <p class="muted mini" data-i18n="over.tapeNote">Шкала IAS сделана для наглядности: видно последовательность VMO → overspeed warning → HSP marker → AP disconnect. Mach дан отдельным числом справа.</p>
+        <div class="pfd-labels">
+          <div class="callout"><h4>VMO</h4><p id="overCallVmo">Maximum operating speed.</p></div>
+          <div class="callout amber"><h4 id="overCallWarnTitle">OVSPD</h4><p id="overCallWarn">Typical overspeed warning threshold.</p></div>
+          <div class="callout red"><h4 id="overCallProtTitle">HSP</h4><p id="overCallProt">High Speed Protection or high-speed stability depending on the law.</p></div>
+        </div>
       </div>
       <div class="controls">
+        <label for="overLaw" data-i18n="over.law">Вариант закона управления</label>
+        <select id="overLaw">
+          <option value="normal" data-i18n="over.law1">Normal Law</option>
+          <option value="altred" data-i18n="over.law2">Alternate Law — reduced protections</option>
+          <option value="altnone" data-i18n="over.law3">Alternate Law — without reduced protections</option>
+        </select>
+        <p class="muted mini" data-i18n="over.tapeNote">Шкала IAS сделана для наглядности: видно последовательность VMO → overspeed warning → HSP marker → AP disconnect. Mach дан отдельным числом справа.</p>
         <label for="overSpeed"><span data-i18n="over.slider1">Условная IAS</span>: <output id="overSpeedOut"></output></label>
         <input id="overSpeed" type="range" min="320" max="380" value="345">
         <label for="overMach"><span data-i18n="over.slider2">Условный Mach</span>: <output id="overMachOut"></output></label>
         <input id="overMach" type="range" min="0.78" max="0.88" step="0.001" value="0.812">
         <div class="readout" id="overStatus"></div>
         <div class="refgrid">
-          <div><b>350 / 0.82</b><small>VMO / MMO</small></div>
-          <div><b>354 / 0.826</b><small data-i18n="over.ref1">Overspeed warning</small></div>
-          <div><b>356 / 0.83</b><small data-i18n="over.ref2">HSP marker (common std)</small></div>
+          <div><b id="overBox1">350 / 0.82</b><small>VMO / MMO</small></div>
+          <div><b id="overBox2">354 / 0.826</b><small data-i18n="over.ref1">Overspeed warning</small></div>
+          <div><b id="overBox3">356 / 0.83</b><small id="overBox3Text" data-i18n="over.ref2">HSP marker (common std)</small></div>
           <div><b>365 / 0.86</b><small data-i18n="over.ref3">AP disconnect (common training value)</small></div>
         </div>
-        <p class="muted" data-i18n="over.note">HSP не является жёстким ограничителем в точке VMO/MMO. Она создаёт nose‑up demand, уменьшает nose‑down authority, ограничивает THS и снижает bank limit до 40° на распространённом стандарте.</p>
+        <p class="muted" id="overNote" data-i18n="over.note">HSP не является жёстким ограничителем в точке VMO/MMO. Она создаёт nose‑up demand, уменьшает nose‑down authority, ограничивает THS и снижает bank limit до 40° на распространённом стандарте.</p>
       </div>
     </div>
   </section>
@@ -348,34 +421,30 @@
         <defs><clipPath id="fdClip"><circle cx="180" cy="140" r="120"/></clipPath></defs>
         <circle cx="180" cy="140" r="130" fill="#09111a" stroke="#526579" stroke-width="2"/>
         <g stroke="#d9e4ee" stroke-width="2">
-          <path d="M180 18V30"/>
-          <path d="M118 33l6 10"/>
-          <path d="M72 78l10 6"/>
-          <path d="M242 33l-6 10"/>
-          <path d="M288 78l-10 6"/>
+          <path d="M180 18V30"/><path d="M118 33l6 10"/><path d="M72 78l10 6"/><path d="M242 33l-6 10"/><path d="M288 78l-10 6"/>
         </g>
-        <text x="73" y="72" font-size="11" fill="#a9bdcb">45°</text>
-        <text x="275" y="72" font-size="11" fill="#a9bdcb">45°</text>
-        <text x="102" y="30" font-size="11" fill="#a9bdcb">40°</text>
-        <text x="232" y="30" font-size="11" fill="#a9bdcb">40°</text>
+        <text x="70" y="78" font-size="12" fill="#c9d6e0">45°</text>
+        <text x="275" y="78" font-size="12" fill="#c9d6e0">45°</text>
+        <text x="96" y="36" font-size="12" fill="#c9d6e0">40°</text>
+        <text x="236" y="36" font-size="12" fill="#c9d6e0">40°</text>
         <path d="M180 36l-7 12h14z" fill="#fff"/>
         <g clip-path="url(#fdClip)">
           <g id="fdSky">
             <rect x="-220" y="-250" width="760" height="390" fill="#347fba"/>
             <rect x="-220" y="140" width="760" height="420" fill="#99643e"/>
             <path d="M-220 140H540" stroke="#fff" stroke-width="3"/>
-            <g stroke="#ffffff" fill="#ffffff" font-size="12">
-              <path d="M130 80H230"/><text x="110" y="84">+25</text><text x="236" y="84">FD out</text>
-              <path d="M140 98H220"/><text x="110" y="102">+22</text><text x="226" y="102">FD back</text>
-              <path d="M140 178H220"/><text x="110" y="182">−10</text><text x="226" y="182">FD back</text>
-              <path d="M130 196H230"/><text x="110" y="200">−13</text><text x="236" y="200">FD out</text>
-              <path d="M150 120H210"/><path d="M150 160H210"/>
+            <g stroke="#fff" stroke-width="2" fill="#fff" class="fdref">
+              <path d="M126 82H230"/><text x="92" y="86">+25</text><text x="238" y="86">FD out</text>
+              <path d="M136 100H220"/><text x="92" y="104">+22</text><text x="228" y="104">FD back</text>
+              <path d="M136 180H220"/><text x="92" y="184">−10</text><text x="228" y="184">FD back</text>
+              <path d="M126 198H230"/><text x="92" y="202">−13</text><text x="238" y="202">FD out</text>
+              <path d="M146 120H210"/><path d="M146 160H210"/>
             </g>
           </g>
-          <g id="fdBars" stroke="#5bff7f" stroke-width="4" fill="none">
-            <path d="M180 48V110"/>
-            <path d="M110 140H162"/>
-            <path d="M198 140H250"/>
+          <g id="fdBars" stroke="#5bff7f" stroke-width="6" fill="none" stroke-linecap="square">
+            <path d="M180 62V118"/>
+            <path d="M112 140H166"/>
+            <path d="M194 140H248"/>
           </g>
         </g>
         <path d="M94 140h68v8 M266 140h-68v8" stroke="#ffdc57" stroke-width="5" fill="none"/>
@@ -517,6 +586,7 @@
     <small data-i18n="footer.note">Для работы самого пособия интернет не нужен; внешние ссылки требуют подключения. Учебный материал не заменяет актуальные FCOM/FCTM/QRH, SOP и тренажёрную подготовку.</small>
   </footer>
 </main>
+<button id="backTop" type="button" hidden aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 const i18n = {
@@ -524,30 +594,30 @@ const i18n = {
     title:'Flight Envelope Protections & Autoflight',
     subtitle:'Интерактивный конспект для подготовки к техническому интервью.',
     disclaimer:'Учебное веб‑приложение. Модели иллюстрируют логику работы систем и не заменяют FCOM/FCTM/QRH/SOP. Числа приведены для распространённых стандартов семейства A320 и могут отличаться по effectivity.',
-    language:'Язык', installBtn:'Установка на экран',
-    installHelpHtml:'На iPhone: открой сайт в Safari → Поделиться → На экран «Домой» → Открывать как веб‑приложение → Добавить. Для офлайн‑доступа сначала открой установленное приложение с интернетом и дождись статуса «Офлайн готов».',
+    language:'Язык', installBtn:'Добавить на домашний экран', feedback:'По всем замечаниям и предложениям пишите на почту:', backTop:'Наверх', installed:'Приложение уже установлено', offlineChecking:'Проверка офлайн-доступа…',
+    installHelpHtml:'<strong>На iPhone / iPad:</strong><ol><li>Откройте этот сайт в Safari.</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Если доступно, включите «Открывать как веб‑приложение» и нажмите «Добавить».</li></ol>Для офлайн‑доступа откройте приложение с домашнего экрана при наличии интернета и дождитесь статуса «Офлайн готов». На Android используйте предложение установки браузера или пункт «Установить приложение» в его меню.',
     'nav.bank':'Bank','nav.pitch':'Pitch / Load','nav.aoa':'AOA','nav.floor':'Alpha Floor','nav.over':'Overspeed','nav.fd':'FD / AP','nav.modes':'Mode Reversions','nav.laws':'Laws','nav.quick':'Quick numbers','nav.quiz':'Quiz',
     'common.reset':'Сброс',
     'bank.title':'Bank Angle Protection & Spiral Stability','bank.mode':'Режим защиты','bank.normal':'Normal Law — 67°','bank.alpha':'High AOA Protection — 45°','bank.high':'High Speed Protection — 40°','bank.request':'Запрашиваемый крен','bank.release':'Отпустить sidestick','bank.ref1':'Max roll rate','bank.ref2':'Bank hold / возврат','bank.ref3':'Max bank, Normal Law','bank.ref4':'Limit in α PROT / HSP','bank.note':'До 33° самолёт удерживает заданный крен. Выше 33° без удержания sidestick проявляется positive spiral static stability: возврат к 33°, а при HSP — к 0°.',
     'pitch.title':'Pitch Attitude & Load Factor Limitation','pitch.config':'Конфигурация','pitch.low':'Условие малой скорости','pitch.reqPitch':'Запрашиваемый тангаж','pitch.reqG':'Команда перегрузки','pitch.tblConf':'Configuration','pitch.tblPitch':'Pitch limits','pitch.tblG':'Load factor',
-    'aoa.title':'High AOA Protection + Speed Scale','aoa.stage':'Исходное состояние','aoa.stage1':'Ниже α PROT','aoa.stage2':'Alpha Prot active','aoa.stick':'Продольный sidestick','aoa.slider':'Условный уровень AOA','aoa.legend1':'Текущая условная скорость','aoa.legend2':'Пороговые маркеры','aoa.speedRead':'Скорость на шкале','aoa.apoff':'AP disconnect near α PROT + 1° on classic standard','aoa.bank':'Bank limit during α PROT','aoa.sbk':'Speedbrakes retract','aoa.note':'На этой модели ползунок скорости «скользит» по шкале при увеличении AOA, чтобы наглядно показать приближение к VLS, α PROT, α MAX и stall. Это учебная визуализация, а не реальный алгоритм FAC/ELAC.',
+    'aoa.title':'High AOA Protection + Speed Scale','aoa.law':'Вариант закона управления','aoa.law1':'Normal Law','aoa.law2':'Alternate Law — reduced protections','aoa.law3':'Alternate Law — without reduced protections','aoa.stage':'Исходное состояние','aoa.stage1':'Ниже α PROT','aoa.stage2':'Alpha Prot active','aoa.stick':'Продольный sidestick','aoa.slider':'Условный уровень AOA','aoa.legend1':'Текущая условная скорость','aoa.legend2':'Пороговые маркеры','aoa.speedRead':'Скорость на шкале','aoa.apoff':'AP disconnect near α PROT + 1° on classic standard','aoa.bank':'Bank limit during α PROT','aoa.sbk':'Speedbrakes retract','aoa.note':'На этой модели ползунок скорости «скользит» по шкале при увеличении AOA, чтобы наглядно показать приближение к VLS, α PROT, α MAX и stall. Это учебная визуализация, а не реальный алгоритм FAC/ELAC.','aoa.tapeCaption':'Условная шкала PFD скорости',
     'floor.title':'Alpha Floor → TOGA LK','floor.exitNote':'<strong>Выход из TOGA LK:</strong> после стабилизации ситуации кратко нажать instinctive disconnect, затем вручную установить нужную тягу; при необходимости затем заново включить A/THR по FCOM.','floor.btn1':'Alpha Floor active','floor.btn2':'Условия больше не выполнены','floor.btn3':'Instinctive Disconnect','floor.btn4':'A/THR ON (условно)','floor.chk1':'On ground','floor.chk2':'Alternate / Direct Law','floor.chk3':'Critical computer failure combination','floor.chk4':'OEI with slats/flaps out (classic std)','floor.chk5':'I/D held >15 s','floor.chk6':'Above M 0.60 (effectivity-dependent)','floor.chk7':'A/THR initially OFF','floor.tbl1':'Condition','floor.tbl2':'Typical logic','floor.row1a':'Availability window','floor.row1b':'Typically available after lift-off; inhibited below 100 ft RA on landing.','floor.row2a':'A/THR initially OFF','floor.row2b':'Alpha Floor may still command TOGA if function is available.','floor.row3a':'I/D held more than 15 s','floor.row3b':'A/THR and Alpha Floor lost for the remainder of the flight on classic standard.','floor.row4a':'A.FLOOR vs TOGA LK','floor.row4b':'A.FLOOR = condition active; TOGA LK = condition gone, TOGA remains latched.',
-    'over.title':'Overspeed + Speed Scale','over.slider1':'Условная IAS','over.slider2':'Условный Mach','over.tapeNote':'Шкала IAS сделана для наглядности: видно последовательность VMO → overspeed warning → HSP marker → AP disconnect. Mach дан отдельным числом справа.','over.ref1':'Overspeed warning','over.ref2':'HSP marker (common std)','over.ref3':'AP disconnect (common training value)','over.note':'HSP не является жёстким ограничителем в точке VMO/MMO. Она создаёт nose‑up demand, уменьшает nose‑down authority, ограничивает THS и снижает bank limit до 40° на распространённом стандарте.',
+    'over.title':'Overspeed + Speed Scale','over.law':'Вариант закона управления','over.law1':'Normal Law','over.law2':'Alternate Law — reduced protections','over.law3':'Alternate Law — without reduced protections','over.slider1':'Условная IAS','over.slider2':'Условный Mach','over.tapeNote':'Шкала IAS сделана для наглядности: видно последовательность VMO → overspeed warning → HSP marker → AP disconnect. Mach дан отдельным числом справа.','over.ref1':'Overspeed warning','over.ref2':'HSP marker (common std)','over.ref3':'AP disconnect (common training value)','over.note':'HSP не является жёстким ограничителем в точке VMO/MMO. Она создаёт nose‑up demand, уменьшает nose‑down authority, ограничивает THS и снижает bank limit до 40° на распространённом стандарте.','over.tapeCaption':'Условная шкала PFD скорости',
     'fd.title':'FD / AP Attitude Gates','fd.slider1':'Pitch attitude','fd.slider2':'Bank angle','fd.tbl1':'Parameter','fd.tbl2':'FD removed / AP disconnect','fd.tbl3':'FD return',
     'modes.title':'Mode Reversions','modes.intro':'Mode reversion — автоматическая смена режима, когда прежний mode больше не может безопасно выполняться. Следи за FMA, triple click, flashing FD и белой рамкой нового режима.','modes.r1':'Typical boxing / attention cue','modes.r2':'Preselected V/S memory issue discussed by Airbus','modes.r3':'ALT* change trigger on common standard','modes.r4':'A/THR mode after many vertical reversions','modes.choose':'Выбери сценарий','modes.preset':'Use preselected V/S within 45 s memory window','modes.trigger':'Trigger reversion','modes.sc1':'OP CLB + incompatible altitude selection','modes.sc2':'OP DES + incompatible altitude selection','modes.sc3':'CLB + NAV lost','modes.sc4':'DES + NAV lost','modes.sc5':'ALT* + FCU altitude change >250 ft','modes.sc6':'G/S guidance lost','modes.sc7':'AP OFF, FD only, climb overspeed','modes.sc8':'AP OFF, FD only, descent low speed','modes.sc9':'V/S too high near VLS','modes.sc10':'V/S too high near VMAX','modes.tbl1':'Typical trigger','modes.tbl2':'Typical reversion','modes.t1a':'Open climb or descent no longer compatible with selected altitude','modes.t1b':'A/THR → SPEED, vertical mode → V/S or FPA','modes.t2a':'Managed CLB loses NAV','modes.t2b':'CLB → OP CLB, NAV → HDG/TRK','modes.t3a':'Managed DES loses NAV','modes.t3b':'DES → V/S or FPA, NAV → HDG/TRK','modes.t4a':'AP OFF, FD only, speed outside limits','modes.t4b':'FD may disappear, A/THR → SPEED if available','modes.t5a':'Excessive V/S or FPA near VLS / VMAX','modes.t5b':'Guidance limits actual V/S; selected mode may stay active',
     'laws.title':'Flight Control Laws','laws.choose':'Выбери закон управления','laws.tbl1':'Function','laws.tbl2':'Typical availability','laws.more1':'Abnormal Attitude Law','laws.more1b':'Типичные пороги классического стандарта: pitch up >50°, pitch down <−30°, bank >125°, excessive AOA / high speed. После recovery Normal Law автоматически не восстанавливается.','laws.more2':'Flare Mode','laws.more2b':'На распространённом стандарте у flare law: на 50 ft THS freezes; примерно с 30 ft система вводит постепенный nose‑down demand к опорному значению около −2° за 8 s.',
     'quick.title':'Key Numbers in One Table','quick.tbl1':'Item','quick.tbl2':'Remember','quick.q1a':'Load factor clean / extended','quick.q2a':'Pitch limits','quick.q3a':'Roll rate / bank hold / max','quick.q4a':'Bank in α PROT / HSP','quick.q5a':'FD removed / return pitch up','quick.q6a':'FD removed / return pitch down','quick.q7a':'FD removed / return bank','quick.q8a':'VMO / MMO','quick.q9a':'Overspeed warning / HSP / AP OFF','quick.q10a':'A‑LOCK logic','quick.q11a':'Automatic flap retraction','quick.q12a':'Alpha Floor notable numbers',
     'quiz.title':'Flashcards','quiz.prev':'Назад','quiz.reveal':'Показать ответ','quiz.next':'Далее','quiz.shuffle':'Перемешать',
     'footer.title':'Источники и ограничения','footer.note':'Для работы самого пособия интернет не нужен; внешние ссылки требуют подключения. Учебный материал не заменяет актуальные FCOM/FCTM/QRH, SOP и тренажёрную подготовку.',
-    offlineReady:'✓ Офлайн готов · v1.3', offlineFail:'Офлайн-кэш недоступен · открой сайт по HTTPS', offlineLocal:'Локальный файл · для установки открой сайт по HTTPS',
+    offlineReady:'✓ Офлайн готов · v1.3.1', offlineFail:'Офлайн-кэш недоступен · открой сайт по HTTPS', offlineLocal:'Локальный файл · для установки открой сайт по HTTPS',
     bankStatus:(a,max,limited)=>`Крен: ${a}° · limit ±${max}°${limited?' · ограничение активно':''}`,
     pitchStatus:(p,g)=>`Pitch ${p}° · Load factor ${g.toFixed(1)} g`,
     aoaStatusNormal:(aoa,sp)=>`Ниже α PROT · sidestick = load factor demand · условная скорость ${sp} kt · AOA ${aoa}`,
     aoaStatusActive:(stick,zone,sp)=>`Alpha Prot active · sidestick = AOA demand · ${zone} · условная скорость ${sp} kt · sidestick ${stick}% aft`,
-    aoaZone1:'нейтральный sidestick даёт α PROT', aoaZone2:'между α PROT и α MAX', aoaZone3:'полный aft ≈ α MAX',
+    aoaZone1:'нейтральный sidestick даёт α PROT', aoaZone2:'между α PROT и α MAX', aoaZone3:'полный aft ≈ α MAX', aoaAltRed:'Alternate Law (reduced protections): вместо AOA protection действует low-speed stability, её можно преодолеть.', aoaAltNone:'Alternate Law without reduced protections: AOA protection отсутствует; ориентируйся на stall warning и энергетику.',
     floorState0:'Обычный режим A/THR / FMA.', floorState1:'A.FLOOR active: система командует TOGA независимо от положения thrust levers, если функция доступна.', floorState2:'TOGA LK: условия Alpha Floor исчезли, но TOGA остаётся зафиксированной.', floorState3:'A/THR OFF: тяга определяется положением thrust levers.',
     afAvail:'Alpha Floor AVAILABLE при прочих исправных условиях', afAvailOff:'Alpha Floor AVAILABLE при прочих исправных условиях · даже при A/THR OFF', afInop:'Alpha Floor INHIBITED / INOP в выбранной учебной ситуации',
-    overNormal:(ias,m)=>`В пределах обычной области · IAS ${ias} kt · M ${m}`, overVmo:(ias,m)=>`Выше VMO/MMO, но до overspeed warning · IAS ${ias} kt · M ${m}`, overWarn:(ias,m)=>`Overspeed warning region · IAS ${ias} kt · M ${m}`, overHsp:(ias,m)=>`HSP logic area · nose-up demand / reduced nose-down authority · IAS ${ias} kt · M ${m}`, overAp:(ias,m)=>`Typical AP disconnect region · IAS ${ias} kt · M ${m}`,
+    overNormal:(ias,m)=>`В пределах обычной области · IAS ${ias} kt · M ${m}`, overVmo:(ias,m)=>`Выше VMO/MMO, но до overspeed warning · IAS ${ias} kt · M ${m}`, overWarn:(ias,m)=>`Overspeed warning region · IAS ${ias} kt · M ${m}`, overHsp:(ias,m)=>`HSP logic area · nose-up demand / reduced nose-down authority · IAS ${ias} kt · M ${m}`, overHighStab:(ias,m)=>`High-speed stability active area · nose-up demand can be overridden · IAS ${ias} kt · M ${m}`, overNoProt:(ias,m)=>`Overspeed without speed protection logic · IAS ${ias} kt · M ${m}`, overAp:(ias,m)=>`Typical AP disconnect region · IAS ${ias} kt · M ${m}`,
     fdStatus:(ap,fd)=>`${ap?'AP ON':'AP OFF'} · ${fd?'FD bars visible':'FD bars hidden'}${fd?'':' · recovery gates: pitch −10…+22°, |bank| <40°'}`,
     lawsYes:'Available', lawsNo:'No',
     mrDefault:'Нажми Trigger reversion, чтобы увидеть изменение FMA.', mrLimited:'Режим остаётся тем же, но фактический vertical speed ограничивается защитой по скорости.', mrReverted:'Mode reversion triggered. Обрати внимание на белую рамку нового режима и переход A/THR в SPEED, где это типично.',
@@ -557,30 +627,30 @@ const i18n = {
     title:'Flight Envelope Protections & Autoflight',
     subtitle:'Interactive study guide for technical interview preparation.',
     disclaimer:'Training web app. The models illustrate system logic and do not replace FCOM/FCTM/QRH/SOP. Numbers are shown for common A320-family standards and may differ by effectivity.',
-    language:'Language', installBtn:'Install to home screen',
-    installHelpHtml:'On iPhone: open the site in Safari → Share → Add to Home Screen → Open as Web App → Add. For offline use, first open the installed app with internet access and wait for the “Offline ready” status.',
+    language:'Language', installBtn:'Add to Home Screen', feedback:'For all feedback and suggestions, please email:', backTop:'Back to top', installed:'App already installed', offlineChecking:'Checking offline availability…',
+    installHelpHtml:'<strong>On iPhone / iPad:</strong><ol><li>Open this website in Safari.</li><li>Tap Share → Add to Home Screen.</li><li>If available, enable Open as Web App and tap Add.</li></ol>For offline use, open the app from your Home Screen while connected to the internet and wait for “Offline ready”. On Android, use the browser installation prompt or Install app in its menu.',
     'nav.bank':'Bank','nav.pitch':'Pitch / Load','nav.aoa':'AOA','nav.floor':'Alpha Floor','nav.over':'Overspeed','nav.fd':'FD / AP','nav.modes':'Mode Reversions','nav.laws':'Laws','nav.quick':'Quick numbers','nav.quiz':'Quiz',
     'common.reset':'Reset',
     'bank.title':'Bank Angle Protection & Spiral Stability','bank.mode':'Protection mode','bank.normal':'Normal Law — 67°','bank.alpha':'High AOA Protection — 45°','bank.high':'High Speed Protection — 40°','bank.request':'Commanded bank','bank.release':'Release sidestick','bank.ref1':'Max roll rate','bank.ref2':'Bank hold / return','bank.ref3':'Max bank, Normal Law','bank.ref4':'Limit in α PROT / HSP','bank.note':'Up to 33° the aircraft holds the selected bank. Above 33°, without sustained sidestick input, positive spiral static stability appears: return to 33°, or to 0° during HSP.',
     'pitch.title':'Pitch Attitude & Load Factor Limitation','pitch.config':'Configuration','pitch.low':'Low-speed condition','pitch.reqPitch':'Commanded pitch','pitch.reqG':'Load factor demand','pitch.tblConf':'Configuration','pitch.tblPitch':'Pitch limits','pitch.tblG':'Load factor',
-    'aoa.title':'High AOA Protection + Speed Scale','aoa.stage':'Initial state','aoa.stage1':'Below α PROT','aoa.stage2':'Alpha Prot active','aoa.stick':'Longitudinal sidestick','aoa.slider':'AOA level (training model)','aoa.legend1':'Current training speed','aoa.legend2':'Threshold markers','aoa.speedRead':'Speed on the scale','aoa.apoff':'AP disconnect near α PROT + 1° on classic standard','aoa.bank':'Bank limit during α PROT','aoa.sbk':'Speedbrakes retract','aoa.note':'In this model the speed pointer “slides” along the scale as AOA increases, so you can visually see the approach to VLS, α PROT, α MAX and stall. This is a training visualization, not the actual FAC/ELAC algorithm.',
+    'aoa.title':'High AOA Protection + Speed Scale','aoa.law':'Control law variant','aoa.law1':'Normal Law','aoa.law2':'Alternate Law — reduced protections','aoa.law3':'Alternate Law — without reduced protections','aoa.stage':'Initial state','aoa.stage1':'Below α PROT','aoa.stage2':'Alpha Prot active','aoa.stick':'Longitudinal sidestick','aoa.slider':'AOA level (training model)','aoa.legend1':'Current training speed','aoa.legend2':'Threshold markers','aoa.speedRead':'Speed on the scale','aoa.apoff':'AP disconnect near α PROT + 1° on classic standard','aoa.bank':'Bank limit during α PROT','aoa.sbk':'Speedbrakes retract','aoa.note':'In this model the speed pointer “slides” along the scale as AOA increases, so you can visually see the approach to VLS, α PROT, α MAX and stall. This is a training visualization, not the actual FAC/ELAC algorithm.','aoa.tapeCaption':'Simplified PFD speed tape',
     'floor.title':'Alpha Floor → TOGA LK','floor.exitNote':'<strong>TOGA LK recovery:</strong> once the situation is stabilized, briefly press instinctive disconnect, then manually set the required thrust; re-engage A/THR later if needed according to FCOM.','floor.btn1':'Alpha Floor active','floor.btn2':'Conditions no longer met','floor.btn3':'Instinctive Disconnect','floor.btn4':'A/THR ON (training)','floor.chk1':'On ground','floor.chk2':'Alternate / Direct Law','floor.chk3':'Critical computer failure combination','floor.chk4':'OEI with slats/flaps out (classic std)','floor.chk5':'I/D held >15 s','floor.chk6':'Above M 0.60 (effectivity-dependent)','floor.chk7':'A/THR initially OFF','floor.tbl1':'Condition','floor.tbl2':'Typical logic','floor.row1a':'Availability window','floor.row1b':'Typically available after lift-off; inhibited below 100 ft RA on landing.','floor.row2a':'A/THR initially OFF','floor.row2b':'Alpha Floor may still command TOGA if the function is available.','floor.row3a':'I/D held more than 15 s','floor.row3b':'A/THR and Alpha Floor are lost for the remainder of the flight on the classic standard.','floor.row4a':'A.FLOOR vs TOGA LK','floor.row4b':'A.FLOOR = condition active; TOGA LK = condition gone, but TOGA remains latched.',
-    'over.title':'Overspeed + Speed Scale','over.slider1':'Training IAS','over.slider2':'Training Mach','over.tapeNote':'The IAS scale is intentionally simplified so you can see the sequence VMO → overspeed warning → HSP marker → AP disconnect. Mach is shown separately on the right.','over.ref1':'Overspeed warning','over.ref2':'HSP marker (common std)','over.ref3':'AP disconnect (common training value)','over.note':'HSP is not a hard limiter exactly at VMO/MMO. It creates nose-up demand, reduces nose-down authority, limits THS and reduces bank limit to 40° on a common standard.',
+    'over.title':'Overspeed + Speed Scale','over.law':'Control law variant','over.law1':'Normal Law','over.law2':'Alternate Law — reduced protections','over.law3':'Alternate Law — without reduced protections','over.slider1':'Training IAS','over.slider2':'Training Mach','over.tapeNote':'The IAS scale is intentionally simplified so you can see the sequence VMO → overspeed warning → HSP marker → AP disconnect. Mach is shown separately on the right.','over.ref1':'Overspeed warning','over.ref2':'HSP marker (common std)','over.ref3':'AP disconnect (common training value)','over.note':'HSP is not a hard limiter exactly at VMO/MMO. It creates nose-up demand, reduces nose-down authority, limits THS and reduces bank limit to 40° on a common standard.','over.tapeCaption':'Simplified PFD speed tape',
     'fd.title':'FD / AP Attitude Gates','fd.slider1':'Pitch attitude','fd.slider2':'Bank angle','fd.tbl1':'Parameter','fd.tbl2':'FD removed / AP disconnect','fd.tbl3':'FD return',
     'modes.title':'Mode Reversions','modes.intro':'A mode reversion is an automatic mode change when the previous mode can no longer be safely maintained. Monitor the FMA, triple click, flashing FD and the white box around the new mode.','modes.r1':'Typical boxing / attention cue','modes.r2':'Preselected V/S memory issue discussed by Airbus','modes.r3':'ALT* change trigger on a common standard','modes.r4':'A/THR mode after many vertical reversions','modes.choose':'Choose a scenario','modes.preset':'Use preselected V/S within the 45 s memory window','modes.trigger':'Trigger reversion','modes.sc1':'OP CLB + incompatible altitude selection','modes.sc2':'OP DES + incompatible altitude selection','modes.sc3':'CLB + NAV lost','modes.sc4':'DES + NAV lost','modes.sc5':'ALT* + FCU altitude change >250 ft','modes.sc6':'G/S guidance lost','modes.sc7':'AP OFF, FD only, climb overspeed','modes.sc8':'AP OFF, FD only, descent low speed','modes.sc9':'V/S too high near VLS','modes.sc10':'V/S too high near VMAX','modes.tbl1':'Typical trigger','modes.tbl2':'Typical reversion','modes.t1a':'Open climb or descent no longer compatible with the selected altitude','modes.t1b':'A/THR → SPEED, vertical mode → V/S or FPA','modes.t2a':'Managed CLB loses NAV','modes.t2b':'CLB → OP CLB, NAV → HDG/TRK','modes.t3a':'Managed DES loses NAV','modes.t3b':'DES → V/S or FPA, NAV → HDG/TRK','modes.t4a':'AP OFF, FD only, speed outside limits','modes.t4b':'FD may disappear, A/THR → SPEED if available','modes.t5a':'Excessive V/S or FPA near VLS / VMAX','modes.t5b':'Guidance limits actual V/S; the selected mode may stay active',
     'laws.title':'Flight Control Laws','laws.choose':'Select a control law','laws.tbl1':'Function','laws.tbl2':'Typical availability','laws.more1':'Abnormal Attitude Law','laws.more1b':'Typical classic-standard thresholds: pitch up >50°, pitch down <−30°, bank >125°, excessive AOA / high speed. After recovery, Normal Law does not automatically come back.','laws.more2':'Flare Mode','laws.more2b':'On a common standard, flare law freezes THS at 50 ft; from about 30 ft it introduces a gradual nose-down demand toward a reference around −2° over 8 s.',
     'quick.title':'Key Numbers in One Table','quick.tbl1':'Item','quick.tbl2':'Remember','quick.q1a':'Load factor clean / extended','quick.q2a':'Pitch limits','quick.q3a':'Roll rate / bank hold / max','quick.q4a':'Bank in α PROT / HSP','quick.q5a':'FD removed / return pitch up','quick.q6a':'FD removed / return pitch down','quick.q7a':'FD removed / return bank','quick.q8a':'VMO / MMO','quick.q9a':'Overspeed warning / HSP / AP OFF','quick.q10a':'A‑LOCK logic','quick.q11a':'Automatic flap retraction','quick.q12a':'Alpha Floor notable numbers',
     'quiz.title':'Flashcards','quiz.prev':'Back','quiz.reveal':'Show answer','quiz.next':'Next','quiz.shuffle':'Shuffle',
     'footer.title':'Sources & limitations','footer.note':'The study guide itself works offline; external links require connectivity. This training material does not replace the current FCOM/FCTM/QRH, SOPs or simulator training.',
-    offlineReady:'✓ Offline ready · v1.3', offlineFail:'Offline cache unavailable · open the site via HTTPS', offlineLocal:'Local file · open the site via HTTPS for installation',
+    offlineReady:'✓ Offline ready · v1.3.1', offlineFail:'Offline cache unavailable · open the site via HTTPS', offlineLocal:'Local file · open the site via HTTPS for installation',
     bankStatus:(a,max,limited)=>`Bank: ${a}° · limit ±${max}°${limited?' · protection active':''}`,
     pitchStatus:(p,g)=>`Pitch ${p}° · Load factor ${g.toFixed(1)} g`,
     aoaStatusNormal:(aoa,sp)=>`Below α PROT · sidestick = load factor demand · training speed ${sp} kt · AOA ${aoa}`,
     aoaStatusActive:(stick,zone,sp)=>`Alpha Prot active · sidestick = AOA demand · ${zone} · training speed ${sp} kt · sidestick ${stick}% aft`,
-    aoaZone1:'neutral sidestick commands α PROT', aoaZone2:'between α PROT and α MAX', aoaZone3:'full aft ≈ α MAX',
+    aoaZone1:'neutral sidestick commands α PROT', aoaZone2:'between α PROT and α MAX', aoaZone3:'full aft ≈ α MAX', aoaAltRed:'Alternate Law (reduced protections): low-speed stability replaces AOA protection and can be overridden.', aoaAltNone:'Alternate Law without reduced protections: no AOA protection; monitor stall warning and energy state.',
     floorState0:'Normal A/THR / FMA condition.', floorState1:'A.FLOOR active: the system commands TOGA regardless of thrust lever position, if the function is available.', floorState2:'TOGA LK: the Alpha Floor condition is gone, but TOGA remains latched.', floorState3:'A/THR OFF: thrust is now set by the thrust levers.',
     afAvail:'Alpha Floor AVAILABLE if the remaining required conditions are met', afAvailOff:'Alpha Floor AVAILABLE if the remaining required conditions are met · even with A/THR initially OFF', afInop:'Alpha Floor INHIBITED / INOP in the selected training situation',
-    overNormal:(ias,m)=>`Within the normal range · IAS ${ias} kt · M ${m}`, overVmo:(ias,m)=>`Above VMO/MMO but below overspeed warning · IAS ${ias} kt · M ${m}`, overWarn:(ias,m)=>`Overspeed warning region · IAS ${ias} kt · M ${m}`, overHsp:(ias,m)=>`HSP logic area · nose-up demand / reduced nose-down authority · IAS ${ias} kt · M ${m}`, overAp:(ias,m)=>`Typical AP disconnect region · IAS ${ias} kt · M ${m}`,
+    overNormal:(ias,m)=>`Within the normal range · IAS ${ias} kt · M ${m}`, overVmo:(ias,m)=>`Above VMO/MMO but below overspeed warning · IAS ${ias} kt · M ${m}`, overWarn:(ias,m)=>`Overspeed warning region · IAS ${ias} kt · M ${m}`, overHsp:(ias,m)=>`HSP logic area · nose-up demand / reduced nose-down authority · IAS ${ias} kt · M ${m}`, overHighStab:(ias,m)=>`High-speed stability area · nose-up demand can be overridden · IAS ${ias} kt · M ${m}`, overNoProt:(ias,m)=>`Overspeed without speed-protection logic · IAS ${ias} kt · M ${m}`, overAp:(ias,m)=>`Typical AP disconnect region · IAS ${ias} kt · M ${m}`,
     fdStatus:(ap,fd)=>`${ap?'AP ON':'AP OFF'} · ${fd?'FD bars visible':'FD bars hidden'}${fd?'':' · recovery gates: pitch −10…+22°, |bank| <40°'}`,
     lawsYes:'Available', lawsNo:'No',
     mrDefault:'Press Trigger reversion to see the FMA change.', mrLimited:'The mode remains the same, but the actual vertical speed is limited by speed protection.', mrReverted:'Mode reversion triggered. Note the white box around the new mode and the change to A/THR SPEED where typical.',
@@ -600,6 +670,7 @@ function applyLang(){
   document.getElementById('langEn').classList.toggle('active',lang==='en');
   document.getElementById('reveal').textContent=document.getElementById('answer').hidden?t('quiz.reveal'):(lang==='ru'?'Скрыть ответ':'Hide answer');
   updateAll();
+  document.dispatchEvent(new Event('a320:language'));
 }
 </script>
 
@@ -626,18 +697,48 @@ function pitch(){
 ['config','lowSpeed','pitchRange','gRange'].forEach(id=>$(id).oninput=pitch);
 
 function aoa(){
-  const stick=+$('alphaStick').value, aoaValue=+$('aoaValue').value, active=$('aoaStage').value==='active';
+  const law=$('aoaLaw').value, stick=+$('alphaStick').value, aoaValue=+$('aoaValue').value;
+  const active = law==='normal' && $('aoaStage').value==='active';
+  $('aoaStage').disabled = law!=='normal';
   $('alphaInput').textContent=stick+'%'; $('aoaValueOut').textContent=aoaValue;
-  const speed=Math.round(230 - aoaValue*1.7);
+  const curvePoint=(v)=>{const x=38+v*2.7; let y;
+    if(v<=70){ y=129-(91/70)*v; }
+    else { const d=v-70; y=38+0.0205*(d*d); }
+    return {x:clamp(x,38,325),y:clamp(y,34,128)};
+  };
+  const pt=curvePoint(aoaValue);
+  $('aoaDot').setAttribute('cx',pt.x); $('aoaDot').setAttribute('cy',pt.y);
+  const speed=Math.round(170 - aoaValue*0.55 - (law==='normal'&&active?4:0));
   $('aoaSpeedRead').textContent=speed+' kt';
-  const speedPos=clamp((230-speed)/(230-110)*78+8,8,86);
-  $('aoaSpeedDot').style.left=speedPos+'%';
-  const x = 80 + aoaValue*2.0; const y = 112 - Math.min(aoaValue,70)*0.8 + Math.max(0,aoaValue-70)*1.6;
-  $('aoaDot').setAttribute('cx',clamp(x,80,298)); $('aoaDot').setAttribute('cy',clamp(y,34,128));
+  const top=28,bottom=332,from=165,to=100;
+  const speedToTop=s=>clamp(top+(from-s)/(from-to)*(bottom-top),top,bottom);
+  $('aoaPointer').style.top=(speedToTop(speed)-15)+'px';
+  const setBand=(id,topS,bottomS)=>{const t=speedToTop(topS), b=speedToTop(bottomS); const el=$(id); el.style.top=t+'px'; el.style.height=Math.max(8,b-t)+'px';};
+  const stripes=$('aoaProtStripes'); stripes.innerHTML='';
+  const stripeRange=(topS,bottomS)=>{const t=speedToTop(topS), b=speedToTop(bottomS); const count=Math.max(3,Math.floor((b-t)/18)); for(let i=0;i<count;i++){const s=document.createElement('div'); s.className='s'; s.style.top=(t+i*((b-t-8)/Math.max(1,count-1)))+'px'; stripes.appendChild(s);} };
+  $('aoaCallVls').textContent = law==='normal' ? 'Lowest Selectable Speed.' : (law==='altred' ? 'Below this region, low-speed stability may start to appear.' : 'Use as a practical lower handling reference, not as protection.');
+  if(law==='normal'){
+    setBand('aoaVlsBar',160,145); stripeRange(145,133); setBand('aoaMaxBand',133,100);
+    $('aoaCallProtTitle').textContent='Vα PROT'; $('aoaCallProt').textContent=lang==='ru'?'Скорость, соответствующая углу атаки начала защиты.':'Speed corresponding to the angle of attack at which protection begins.';
+    $('aoaCallMaxTitle').textContent='Vα MAX'; $('aoaCallMax').textContent=lang==='ru'?'Скорость, соответствующая максимально допустимому углу атаки в рамках защиты.':'Speed corresponding to the maximum allowable angle of attack within the protection.';
+    $('aoaKey1').textContent='AP OFF'; $('aoaKey1Text').textContent=t('aoa.apoff'); $('aoaKey2').textContent='45°'; $('aoaKey2Text').textContent=t('aoa.bank'); $('aoaKey3').textContent='SBK RETRACT'; $('aoaKey3Text').textContent=t('aoa.sbk');
+  } else if(law==='altred'){
+    setBand('aoaVlsBar',155,135); stripeRange(135,118); setBand('aoaMaxBand',118,100);
+    $('aoaCallProtTitle').textContent=lang==='ru'?'LOW SPD STAB':'LOW SPD STAB'; $('aoaCallProt').textContent=lang==='ru'?'Начинает появляться low-speed stability; её можно преодолеть.':'Low-speed stability begins to appear and can be overridden.';
+    $('aoaCallMaxTitle').textContent=lang==='ru'?'STALL WARN':'STALL WARN'; $('aoaCallMax').textContent=lang==='ru'?'Ниже этой области действует stall warning, но AOA protection уже нет.':'Below this region, stall warning applies, but there is no AOA protection.';
+    $('aoaKey1').textContent='LSS'; $('aoaKey1Text').textContent=lang==='ru'?'Low-speed stability заменяет AOA protection.':'Low-speed stability replaces AOA protection.'; $('aoaKey2').textContent='STALL'; $('aoaKey2Text').textContent=lang==='ru'?'Защиты по углу атаки нет; команду можно преодолеть.':'No AOA protection; the stability command can be overridden.'; $('aoaKey3').textContent='A.FLOOR'; $('aoaKey3Text').textContent=lang==='ru'?'В Alternate Law Alpha Floor обычно недоступна.':'In Alternate Law, Alpha Floor is typically unavailable.';
+  } else {
+    setBand('aoaVlsBar',155,122); $('aoaMaxBand').style.top=speedToTop(118)+'px'; $('aoaMaxBand').style.height=(speedToTop(100)-speedToTop(118))+'px'; stripes.innerHTML='';
+    $('aoaCallProtTitle').textContent=lang==='ru'?'STALL WARN':'STALL WARN'; $('aoaCallProt').textContent=lang==='ru'?'Никакой alpha protection или low-speed stability нет.':'There is no alpha protection or low-speed stability.';
+    $('aoaCallMaxTitle').textContent=lang==='ru'?'STALL':'STALL'; $('aoaCallMax').textContent=lang==='ru'?'Ориентируйся на stall warning и энергетику самолёта.':'Rely on stall warning and energy management.';
+    $('aoaKey1').textContent='DIRECT'; $('aoaKey1Text').textContent=lang==='ru'?'Если деградация продолжается, думай как о незащищённом режиме.':'Treat the regime as effectively unprotected.'; $('aoaKey2').textContent='STALL'; $('aoaKey2Text').textContent=lang==='ru'?'Нет защиты по AOA или low-speed stability.':'No AOA protection or low-speed stability.'; $('aoaKey3').textContent='USE ENERGY'; $('aoaKey3Text').textContent=lang==='ru'?'Держи запас энергии и не полагайся на protections.':'Keep energy margin and do not rely on protections.';
+  }
   let zone = i18n[lang].aoaZone2; if(stick===0) zone=i18n[lang].aoaZone1; else if(stick>95) zone=i18n[lang].aoaZone3;
-  $('aoaStatus').textContent = active ? i18n[lang].aoaStatusActive(stick,zone,speed) : i18n[lang].aoaStatusNormal(aoaValue,speed);
+  if(law==='normal') $('aoaStatus').textContent = active ? i18n[lang].aoaStatusActive(stick,zone,speed) : i18n[lang].aoaStatusNormal(aoaValue,speed);
+  else if(law==='altred') $('aoaStatus').textContent = i18n[lang].aoaAltRed + ' · ' + speed + ' kt';
+  else $('aoaStatus').textContent = i18n[lang].aoaAltNone + ' · ' + speed + ' kt';
 }
-$('aoaStage').onchange=aoa; $('alphaStick').oninput=aoa; $('aoaValue').oninput=aoa;
+$('aoaLaw').onchange=aoa; $('aoaStage').onchange=aoa; $('alphaStick').oninput=aoa; $('aoaValue').oninput=aoa;
 
 let floor=0;
 function floorFmaCells(c1,c2,c3){$('floorFma').innerHTML=`<span>${c1}</span><span>${c2}</span><span>${c3}</span>`}
@@ -659,16 +760,27 @@ $('floorID').onclick=()=>{if(floor===2){floor=3;floorUpdate()}}; $('floorRearm')
 ['afGround','afAlt','afFail','afOEI','afHeld','afMach','afOff'].forEach(id=>$(id).onchange=floorAvail);
 
 function overspeed(){
-  const ias=+$('overSpeed').value, mach=(+$('overMach').value).toFixed(3); $('overSpeedOut').textContent=ias+' kt'; $('overMachOut').textContent=mach;
-  const pos=clamp((ias-320)/(380-320)*250+20,20,270); $('overDot').style.bottom=pos+'px';
+  const law=$('overLaw').value, ias=+$('overSpeed').value, mach=(+$('overMach').value).toFixed(3); $('overSpeedOut').textContent=ias+' kt'; $('overMachOut').textContent=mach;
+  const top=44,bottom=320,from=372,to=328; const pos=clamp(top+(from-ias)/(from-to)*(bottom-top),top,bottom); $('overPointer').style.top=(pos-15)+'px';
+  const setBand=(id,topS,bottomS)=>{const t=clamp(top+(from-topS)/(from-to)*(bottom-top),top,bottom); const b=clamp(top+(from-bottomS)/(from-to)*(bottom-top),top,bottom); const el=$(id); el.style.top=t+'px'; el.style.height=Math.max(8,b-t)+'px';};
+  $('overBox3').textContent = law==='normal' ? '356 / 0.83' : (law==='altred' ? '356 / 0.83' : '—');
+  $('overBox3Text').textContent = law==='normal' ? t('over.ref2') : (law==='altred' ? (lang==='ru'?'High-speed stability':'High-speed stability') : (lang==='ru'?'No speed protection':'No speed protection'));
+  if(law==='normal'){
+    setBand('overAmber',350,356); setBand('overRed',356,372); $('overCallProtTitle').textContent='HSP'; $('overCallProt').textContent=lang==='ru'?'High Speed Protection.':'High Speed Protection.'; $('overNote').textContent=t('over.note');
+  } else if(law==='altred'){
+    setBand('overAmber',350,356); setBand('overRed',356,372); $('overCallProtTitle').textContent=lang==='ru'?'HIGH SPD STAB':'HIGH SPD STAB'; $('overCallProt').textContent=lang==='ru'?'High-speed stability создаёт nose-up demand, но её можно преодолеть.':'High-speed stability creates nose-up demand, but it can be overridden.'; $('overNote').textContent=lang==='ru'?'В Alternate Law with reduced protections HSP заменяется на high-speed stability.':'In Alternate Law with reduced protections, HSP is replaced by high-speed stability.';
+  } else {
+    setBand('overAmber',350,354); setBand('overRed',354,372); $('overCallProtTitle').textContent=lang==='ru'?'NO PROT':'NO PROT'; $('overCallProt').textContent=lang==='ru'?'Есть overspeed warning, но нет speed protection / stability.':'There is overspeed warning, but no speed protection or stability.'; $('overNote').textContent=lang==='ru'?'В Alternate Law without reduced protections нет HSP и нет high-speed stability.':'In Alternate Law without reduced protections, there is no HSP and no high-speed stability.';
+  }
   let txt = i18n[lang].overNormal(ias,mach);
   if(ias>=365 || +mach>=0.86) txt = i18n[lang].overAp(ias,mach);
-  else if(ias>=356 || +mach>=0.830) txt = i18n[lang].overHsp(ias,mach);
-  else if(ias>=354 || +mach>=0.826) txt = i18n[lang].overWarn(ias,mach);
+  else if(law==='normal' && (ias>=356 || +mach>=0.830)) txt = i18n[lang].overHsp(ias,mach);
+  else if(law==='altred' && (ias>=356 || +mach>=0.830)) txt = i18n[lang].overHighStab(ias,mach);
+  else if(ias>=354 || +mach>=0.826) txt = law==='altnone' ? i18n[lang].overNoProt(ias,mach) : i18n[lang].overWarn(ias,mach);
   else if(ias>350 || +mach>0.82) txt = i18n[lang].overVmo(ias,mach);
   $('overStatus').textContent=txt;
 }
-$('overSpeed').oninput=overspeed; $('overMach').oninput=overspeed;
+$('overLaw').onchange=overspeed; $('overSpeed').oninput=overspeed; $('overMach').oninput=overspeed;
 
 let fdHidden=false, apOn=true;
 function fd(){
@@ -676,7 +788,8 @@ function fd(){
   if(pitch>25 || pitch<-13 || Math.abs(bank)>45){fdHidden=true; apOn=false;}
   else if(pitch<=22 && pitch>=-10 && Math.abs(bank)<40){fdHidden=false;}
   $('fdPitchVal').textContent=pitch+'°'; $('fdBankVal').textContent=bank+'°'; $('fdPitchBank').textContent=`Pitch ${pitch}° · Bank ${bank}°`;
-  $('fdSky').setAttribute('transform',`rotate(${-bank} 180 140) translate(0 ${pitch*2.3})`); $('fdBars').setAttribute('visibility',fdHidden?'hidden':'visible');
+  $('fdSky').setAttribute('transform',`rotate(${-bank} 180 140) translate(0 ${pitch*2.3})`);
+  $('fdBars').setAttribute('visibility',fdHidden?'hidden':'visible');
   $('fdStatus').textContent=i18n[lang].fdStatus(apOn,!fdHidden);
 }
 $('fdPitch').oninput=fd; $('fdBank').oninput=fd; $('fdReset').onclick=()=>{fdHidden=false;apOn=true;$('fdPitch').value=0;$('fdBank').value=0;fd();};
@@ -750,13 +863,43 @@ updateAll(); applyLang();
 
 <script>
 (function(){
-  const status=$('offlineStatus'), help=$('installHelp'), instructions=$('installInstructions');
-  help.onclick=()=>{instructions.hidden=!instructions.hidden; help.setAttribute('aria-expanded',String(!instructions.hidden));};
-  const ready=()=>{status.textContent=i18n[lang].offlineReady;};
+  const status=$('offlineStatus'), help=$('installHelp'), instructions=$('installInstructions'), back=$('backTop');
+  const standalone=window.matchMedia('(display-mode: standalone)');
+  const installed=()=>standalone.matches||navigator.standalone===true;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let deferredPrompt=null, offlineState='offlineChecking', wasInstalled=installed();
+  function refreshLabels(){
+    back.setAttribute('aria-label',t('backTop')); back.title=t('backTop');
+    status.textContent=t(offlineState);
+    help.querySelector('[data-i18n]').textContent=wasInstalled?t('installed'):t('installBtn');
+    help.disabled=wasInstalled;
+  }
+  document.addEventListener('a320:language',refreshLabels);
+  function setOffline(state){offlineState=state;refreshLabels()}
+  function updateBack(){back.hidden=window.scrollY<180;}
+  window.addEventListener('scroll',updateBack,{passive:true});
+  window.addEventListener('pageshow',updateBack); updateBack();
+  back.addEventListener('click',()=>{window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});if(location.hash){history.replaceState(null,'',location.pathname+location.search);}});
+  // Native install prompt where supported; on iOS show the Safari steps.
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;});
+  help.onclick=async()=>{
+    if(wasInstalled)return;
+    if(deferredPrompt){const prompt=deferredPrompt;deferredPrompt=null;try{await prompt.prompt();const result=await prompt.userChoice;if(result.outcome==='accepted'){instructions.hidden=true;help.setAttribute('aria-expanded','false');return;}}catch(_){/* manual instructions below */}}
+    instructions.hidden=!instructions.hidden;help.setAttribute('aria-expanded',String(!instructions.hidden));
+  };
+  function markInstalled(){wasInstalled=true;instructions.hidden=true;help.setAttribute('aria-expanded','false');refreshLabels();}
+  window.addEventListener('appinstalled',markInstalled);
+  standalone.addEventListener?.('change',()=>{if(installed())markInstalled()});
+  if(installed())markInstalled();else refreshLabels();
+  async function checkCache(){
+    try{const name='a320-study-v1.3.1';if(!await caches.has(name))return false;const cache=await caches.open(name);const assets=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];const checks=await Promise.all(assets.map(a=>cache.match(new URL(a,location.href).href)));return checks.every(Boolean)&&!!navigator.serviceWorker.controller;}catch(_){return false;}
+  }
   if('serviceWorker' in navigator && window.isSecureContext){
-    navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(ready).catch(()=>{status.textContent=i18n[lang].offlineFail;});
-  }else{status.textContent=i18n[lang].offlineLocal;}
-  if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true){help.hidden=true;}
+    const verify=async()=>{if(await checkCache())setOffline('offlineReady')};
+    navigator.serviceWorker.addEventListener('controllerchange',verify);
+    navigator.serviceWorker.register('./sw.js').then(async reg=>{await navigator.serviceWorker.ready;await verify();reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='activated')verify();if(worker.state==='redundant')setOffline('offlineFail')})});if(reg.installing){reg.installing.addEventListener('statechange',()=>{verify();if(reg.installing?.state==='redundant')setOffline('offlineFail')})}}).catch(()=>setOffline('offlineFail'));
+    window.addEventListener('online',verify);window.addEventListener('pageshow',verify);
+  }else setOffline('offlineLocal');
 })();
 </script>
 </body>
