@@ -1,56 +1,763 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="A320 Study"><title>A320 | Interactive flight controls</title><style>
-:root{color-scheme:dark;--bg:#0b1420;--panel:#142233;--line:#304456;--text:#e7eef4;--muted:#a9bdcb;--green:#67e3aa;--cyan:#79d5ff;--amber:#ffcd75}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:1050px;margin:auto;padding:24px}header{padding:36px 0 22px;border-bottom:1px solid var(--line)}h1{font-size:clamp(28px,5vw,45px);line-height:1.15;margin:8px 0}h2{font-size:23px;margin:0 0 12px}h3{font-size:17px;margin:16px 0 6px}p{margin:8px 0 14px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase}small,.muted{color:var(--muted)}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav a,button{border:1px solid var(--line);border-radius:8px;background:#203447;color:var(--text);padding:9px 14px;font:inherit;text-decoration:none;cursor:pointer}button:hover,nav a:hover{border-color:var(--cyan)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;margin:18px 0;scroll-margin-top:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.instrument{max-width:340px;margin:auto;width:100%;display:block}.controls label{display:block;margin:12px 0 4px;font-weight:600}input[type=range]{width:100%;accent-color:var(--cyan)}select{width:100%;font:inherit;background:#0c1825;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}output,.number{font-variant-numeric:tabular-nums;color:var(--green);font-weight:700}.readout{background:#09131c;border-radius:9px;padding:12px;margin:12px 0;color:var(--green);font-weight:600}.warn{color:var(--amber)}.buttons{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}th{color:var(--cyan)}.yes{color:var(--green)}.no{color:#ff9b91}.fma{font:700 26px monospace;letter-spacing:1px;text-align:center;padding:22px;color:#5bff7f;background:#060c09;border:1px solid #52635b;border-radius:6px;min-height:80px}.quiz{min-height:125px;display:grid;align-content:center;padding:16px;background:#0d1925;border-radius:10px}a{color:var(--cyan)}footer{padding:12px 0 30px}.meter{height:14px;border-radius:9px;background:#09131c;overflow:hidden}.meter div{height:100%;background:var(--cyan);transition:width .15s}details{border-bottom:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:600} @media(max-width:690px){main{padding:14px}section{padding:17px}.split{grid-template-columns:1fr}header{padding-top:20px}}@media print{body,section{background:white;color:black}nav,button,input,select{display:none}section{break-inside:avoid}.muted,small{color:#555}}
-main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}button,nav a{min-height:44px;touch-action:manipulation}input[type=range]{min-height:36px}.appbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}.appbar small{font-size:12px}.installhelp{padding:10px 0} @media(min-width:700px){main{padding-left:24px;padding-right:24px}}.refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}.refgrid>div{background:#0d1925;border:1px solid var(--line);border-radius:10px;padding:12px}.refgrid b{display:block;font-size:23px;color:var(--green)}.note{border-left:3px solid var(--cyan);padding:8px 12px;background:#0d1925;margin:12px 0}.fma3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#060c09;padding:8px;border-radius:8px;margin:10px 0;font:700 clamp(12px,3vw,20px)/1.3 monospace;color:#5bff7f;text-align:center}.fma3 span{padding:10px 2px;overflow-wrap:anywhere;border:1px solid #52635b}.fma3 .changed{border:2px solid white}.fma3 .limit{border:2px dashed #ffcd75}.checklist label{display:block;margin:8px 0}.checklist input{margin-right:8px}.fdread{display:grid;gap:10px}.fdread svg{width:100%;max-width:300px;display:block;margin:auto}.fdread input[type=range]{min-height:40px}ol,ul{padding-left:23px}.refgrid small{display:block}#floorStatus{min-height:3em}</style></head><body><main><header><div class="eyebrow">A320 Family · Technical study guide · v1.2</div><h1>Flight Envelope Protections</h1><p>Интерактивный конспект для подготовки к техническому интервью.</p><small>Учебное веб-приложение. Модели иллюстрируют принципы управления, не воспроизводят алгоритмы EFCS и не предназначены для применения в полёте. Значения — для классических распространённых стандартов; сверяй с FCOM своего борта.</small><div class="appbar"><small id="offlineStatus" role="status">Проверка офлайн-доступа…</small><button id="installHelp" aria-expanded="false">Установка на экран</button></div><div id="installInstructions" class="installhelp" hidden>На iPhone: открой сайт в Safari → Поделиться → На экран «Домой» → Открывать как веб-приложение → Добавить. На Mac: в Safari используй «Файл → Добавить в Dock», если доступно. Для офлайн-доступа сначала открой установленное приложение с интернетом и дождись статуса «Офлайн готов».</div></header><nav><a href="#bank">Bank / Spiral</a><a href="#pitch">Pitch / Load</a><a href="#alpha">Alpha Prot</a><a href="#floor">Alpha Floor</a><a href="#speed">High Speed</a><a href="#laws">Laws</a><a href="#extra">Other functions</a><a href="#fd">FD / AP</a><a href="#modes">Mode Reversions</a><a href="#quick">Numbers</a><a href="#quiz">Quiz</a></nav>
-<section id="bank"><div class="eyebrow">01 / Lateral control</div><h2>Bank Angle Protection &amp; Spiral Stability</h2><div class="split"><svg class="instrument" viewBox="0 0 320 300" role="img" aria-label="Динамический авиагоризонт"><defs><clipPath id="clip"><circle cx="160" cy="146" r="111"/></clipPath></defs><circle cx="160" cy="146" r="126" fill="#090f17" stroke="#526579" stroke-width="2"/><g clip-path="url(#clip)"><g id="horizon"><rect x="-180" y="-200" width="680" height="346" fill="#347fba"/><rect x="-180" y="146" width="680" height="350" fill="#99643e"/><path d="M-180 146H500" stroke="white" stroke-width="3"/><g stroke="white" fill="white" font-size="11" text-anchor="middle"><path d="M130 110H190 M142 128H178 M142 164H178 M130 182H190"/><text x="115" y="114">10</text><text x="205" y="114">10</text><text x="115" y="186">10</text><text x="205" y="186">10</text></g></g></g><g stroke="#e3edf4" stroke-width="2"><path d="M160 20V31 M97 37L103 47 M51 83L61 89 M223 37L217 47 M269 83L259 89"/></g><path d="M160 36l-7 12h14z" fill="#fff"/><path d="M74 146h62v8 M246 146h-62v8" stroke="#ffdc57" stroke-width="5" fill="none"/><rect x="156" y="142" width="8" height="8" fill="#ffdc57"/><text id="bankSvg" x="160" y="236" text-anchor="middle" fill="white" font-size="24" font-weight="700">55°</text><text x="160" y="290" fill="#a9bdcb" text-anchor="middle" font-size="12">Условный PFD · bank angle</text></svg><div class="controls"><label for="bankMode">Режим защиты</label><select id="bankMode"><option value="normal">Normal Law — 67°</option><option value="alpha">High AOA Protection — 45°</option><option value="high">High Speed Protection — 40°</option></select><label for="bankRange">Запрашиваемый крен: <output id="bankRequest">55°</output></label><input id="bankRange" type="range" min="-80" max="80" value="55"><div class="readout" id="bankStatus"></div><div class="buttons"><button id="release">Отпустить sidestick</button><button id="bankReset">Сброс</button></div><p class="muted">Normal: до 33° крен сохраняется, выше — возврат к 33°. При HSP возврат к 0°. Максимальный roll rate в Normal Law — 15°/s. Модель показывает конечный результат, не аэродинамическую динамику.</p></div></div></section>
-<section id="bankref"><div class="eyebrow">01A / Numerical reference</div><h2>Bank protection — цифры и логика</h2><div class="refgrid"><div><b>15°/s</b><small>Max roll rate, Normal Law</small></div><div><b>33°</b><small>Bank hold / возврат при отпускании</small></div><div><b>67°</b><small>Max bank в Normal Law</small></div><div><b>45° / 40°</b><small>Bank limit при α PROT / HSP</small></div></div><p>При крене выше 33° требуется боковая команда для удержания крена и продольная — для поддержания высоты; при активной bank protection автотрим не работает. AP отключается при |bank| &gt; 45°, FD скрываются; для возврата FD необходим |bank| &lt; 40° и нормальное положение по тангажу.</p><p>Positive spiral static stability: возврат к 33° в обычной области; при HSP к 0°. При нейтральном sidestick и крене до 33° устойчивость нейтральная. Ограничение 40° при HSP показано для выбранного стандарта; на других версиях сверяй FCOM.</p></section><section id="pitch"><div class="eyebrow">02 / Longitudinal control</div><h2>Pitch Attitude &amp; Load Factor Limitation</h2><div class="split"><div><label for="config">Конфигурация</label><select id="config"><option value="clean">CONF 0</option><option value="extended">CONF 1 / 2 / 3</option><option value="full">CONF FULL</option></select><label><input type="checkbox" id="lowSpeed"> Условие малой скорости (сниженный pitch limit)</label><label for="pitchRange">Запрашиваемый тангаж: <output id="pitchRequest"></output></label><input id="pitchRange" type="range" min="-35" max="45" value="35"><label for="gRange">Условная команда перегрузки: <output id="gRequest"></output></label><input id="gRange" type="range" min="-2" max="4" step="0.1" value="3"><div class="readout" id="pitchStatus"></div></div><div><svg class="instrument" viewBox="0 0 320 170"><path d="M15 85H305" stroke="#a9bdcb" stroke-dasharray="5 4"/><g id="planePitch" transform="rotate(-30 160 85)"><path d="M45 88L32 65H48L65 80H245Q274 80 280 90Q275 99 250 99H65Z" fill="#c2d1dd"/><path d="M138 91L101 126H121L183 92Z" fill="#768fa3"/><ellipse cx="140" cy="113" rx="20" ry="8" fill="#c2d1dd"/><path d="M250 83L262 88H245Z" fill="#1c3447"/></g><text id="pitchSvg" x="160" y="159" text-anchor="middle" font-size="22" fill="#67e3aa">30°</text></svg><p>В Flight Mode продольный sidestick обычно задаёт load factor demand. Нейтральное положение в прямолинейном горизонтальном полёте соответствует 1 g.</p><small>Pitch и g здесь показаны независимо. Реальные команды связаны с динамикой, конфигурацией и другими защитами.</small></div></div></section>
-<section id="pitchref"><div class="eyebrow">02A / Reference</div><h2>Pitch, Load Factor и Flare Law</h2><div class="tablewrap"><table><thead><tr><th>Конфигурация</th><th>Pitch up</th><th>Low speed</th><th>Pitch down</th><th>Load factor</th></tr></thead><tbody><tr><td>CONF 0</td><td>30°</td><td>25°</td><td>−15°</td><td>−1…+2.5 g</td></tr><tr><td>CONF 1–3</td><td>30°</td><td>25°</td><td>−15°</td><td>0…+2 g</td></tr><tr><td>CONF FULL</td><td>25°</td><td>20°</td><td>−15°</td><td>0…+2 g</td></tr></tbody></table></div><p>Указанные значения ограничивают команду, а не гарантируют отсутствие кратковременного превышения фактической перегрузки при возмущении. High AOA Protection приоритетна. Pitch attitude protection как функция ручного Normal Law не равнозначна собственным ограничениям AP.</p><details><summary>Ground / Flight / Flare Mode</summary><p>В полёте продольное управление формирует load factor demand. В классическом Flare Mode на 50 ft RA фиксируется THS и запоминается тангаж. С 30 ft RA система вводит постепенную nose-down составляющую, эквивалентную изменению опорного тангажа до −2° за 8 s; пилот компенсирует её для flare. Это не автоматическая команда установить −2° фактического тангажа. Учитывай effectivity.</p></details></section><section id="alpha"><div class="eyebrow">03 / Angle of attack</div><h2>High Angle of Attack Protection</h2><div class="split"><div><svg class="instrument" viewBox="0 0 320 200"><path d="M32 165H306M32 165V15" stroke="#a9bdcb" fill="none"/><path d="M35 154Q150 80 214 41Q265 8 300 90" stroke="#79d5ff" fill="none" stroke-width="3"/><path d="M155 165V76M222 165V36M265 165V33" stroke="#ffcd75" stroke-dasharray="4 4"/><text x="149" y="181" text-anchor="middle" font-size="11" fill="#ffcd75">α PROT</text><text x="220" y="181" text-anchor="middle" font-size="11" fill="#ffcd75">α MAX</text><text x="272" y="181" text-anchor="middle" font-size="11" fill="#ff9b91">STALL</text><text x="13" y="16" fill="#a9bdcb" font-size="12">CL</text><circle id="aoaDot" cx="155" cy="76" r="6" fill="#67e3aa"/><text x="295" y="197" text-anchor="end" fill="#a9bdcb" font-size="11">AOA →</text></svg><small>Пороги условные, не в градусах. Реальные значения меняются с Mach и конфигурацией.</small></div><div><label for="aoaStage">Исходное состояние</label><select id="aoaStage"><option value="normal">Ниже α PROT</option><option value="active">Alpha Prot active</option></select><label for="alphaStick">Продольный sidestick: <output id="alphaInput"></output></label><input id="alphaStick" type="range" min="0" max="100" value="60"><div class="readout" id="aoaStatus"></div><p>После α PROT команда меняется с load factor на AOA demand. Нейтральный sidestick соответствует α PROT, полный aft — α MAX. Это не фиксированный IAS.</p></div></div></section>
-<section id="alpharef"><div class="eyebrow">03A / AOA reference</div><h2>Alpha Protection: пороги и эффекты</h2><div class="tablewrap"><table><thead><tr><th>Параметр</th><th>Значение / эффект</th></tr></thead><tbody><tr><td>VLS</td><td>Lowest selectable speed; верх amber strip. Не stall speed.</td></tr><tr><td>Vα PROT / Vα MAX</td><td>Скорости, соответствующие текущим порогам AOA; границы полосы защиты на PFD.</td></tr><tr><td>α PROT</td><td>Переход на AOA demand; нейтральная ручка задаёт α PROT.</td></tr><tr><td>α MAX</td><td>Полный aft sidestick задаёт α MAX, не α STALL.</td></tr><tr><td>AP disconnect</td><td>α PROT + 1° от lift-off до 100 ft RA на посадке; на соответствующем стандарте ниже 100 ft RA — α MAX.</td></tr><tr><td>Другие эффекты</td><td>Уборка / запрет speedbrakes; bank limit 45°; обычный autotrim ограничен.</td></tr></tbody></table></div><p>AOA, соответствующие скорости и порядок срабатывания зависят от Mach, конфигурации и динамики. Vα FLOOR отдельно на стандартном PFD не маркируется. Для выхода из α PROT необходимо уменьшить AOA, действуя по FCOM/FCTM; конкретные пороги снятия защиты зависят от стандарта ELAC.</p><details><summary>Классическая логика активации / снятия</summary><p>В отдельных классических версиях первые 5 s после lift-off α PROT совпадает с α MAX. В старых FCOM указаны пороги forward sidestick &gt; 8° либо &gt; 0.5° не менее 0.5 s при α &lt; α MAX, а также снятие при малой высоте и других условиях. Не объединяй разные версии в универсальный алгоритм: см. DSC-27-20-10 своего борта.</p></details></section><section id="floor"><div class="eyebrow">04 / Autothrust</div><h2>Alpha Floor → TOGA LK</h2><div class="split"><div><div id="fma" class="fma">SPEED</div><p id="floorStatus">Условный исходный режим A/THR.</p></div><div class="buttons"><button id="floorOn">Alpha Floor active</button><button id="floorOff">Условия больше не выполнены</button><button id="floorID">Instinctive disconnect</button><button id="floorRearm">A/THR ON (условно)</button><button id="floorReset">Сброс модели</button></div></div><p>Alpha Floor командует TOGA через A/THR; после исчезновения условий возможен TOGA LK. Функция доступна при выполнении необходимых условий, обычно от lift-off до 100 ft RA на посадке. Сброс модели не является процедурой выхода из TOGA LK.</p></section>
-<section id="floorref"><div class="eyebrow">04A / Availability & recovery</div><h2>Alpha Floor INOP / TOGA LK</h2><div class="refgrid"><div><b>100 ft RA</b><small>Граница доступности на посадке</small></div><div><b>&gt;15 s</b><small>Удержание instinctive disconnect: потеря A/THR и α FLOOR до конца полёта</small></div><div><b>M 0.6</b><small>На отдельных стандартах — верхняя граница доступности; не универсальна</small></div></div><p>FAC формирует запрос Alpha Floor в зависимости от AOA и конфигурации; при CONF 3/FULL порог может снижаться с ростом замедления (в одном из классических FCOM — до 3°). A/THR активируется даже если до этого была выключена, если функция исправна и разрешена. A.FLOOR зелёным на FMA; E/WD A FLOOR — amber; после исчезновения условия FMA TOGA LK, тяга сохраняется.</p><h3>Когда Alpha Floor недоступна</h3><div class="tablewrap"><table><thead><tr><th>Условие</th><th>Примечание</th></tr></thead><tbody><tr><td>Ground / approach &lt;100 ft RA</td><td>Вне окна доступности lift-off → 100 ft RA на посадке.</td></tr><tr><td>Alternate / Direct Law</td><td>Классическая логика; сверять effectivity.</td></tr><tr><td>A/THR inoperative</td><td>Не то же самое, что исправная A/THR просто выключена.</td></tr><tr><td>Instinctive disconnect &gt;15 s</td><td>Функция теряется на остаток полёта; обычное краткое нажатие само по себе не делает систему INOP.</td></tr><tr><td>OEI + slats/flaps extended</td><td>Типовой классический стандарт; на отдельных версиях отдельное inhibition после engine failure при derated takeoff.</td></tr><tr><td>SFCC1 + FAC2 / SFCC2 + FAC1</td><td>Примеры перекрёстных отказов классического FCOM.</td></tr><tr><td>FCU both channels / 1 EIU / both FMGCs</td><td>Примеры отказов, лишающих функцию доступности, по классическому FCOM.</td></tr><tr><td>Mach &gt;0.6</td><td>Только на отдельных стандартах; проверить DSC-22.</td></tr></tbody></table></div><h3>Учебная проверка доступности</h3><div class="checklist"><label><input type="checkbox" id="afGround"> Ground либо approach ниже 100 ft RA</label><label><input type="checkbox" id="afAlt"> Alternate / Direct Law</label><label><input type="checkbox" id="afFail"> A/THR INOP / соответствующий отказ FAC, SFCC, FCU, EIU, FMGC</label><label><input type="checkbox" id="afOEI"> OEI со slats/flaps extended (классический стандарт)</label><label><input type="checkbox" id="afHeld"> Instinctive disconnect удержан более 15 s</label><label><input type="checkbox" id="afMach"> Mach &gt; 0.6 на стандарте, где эта граница применима</label><label><input type="checkbox" id="afOff"> Исправная A/THR выключена обычным способом</label></div><div class="readout" id="afAvail" aria-live="polite"></div><h3>Выход из TOGA LK</h3><ol><li>После восстановления безопасной скорости и траектории, если необходимо, выйти из Alpha Protection, уменьшив угол атаки; соблюдать применимую процедуру.</li><li>Для прекращения TOGA LK отключить A/THR кратким нажатием instinctive disconnect pushbutton на thrust lever. Для штатного перехода на ручную тягу учитывать положение рычагов и текущую тягу (согласование по thrust indication/FCOM).</li><li>Установить необходимую тягу. Если требуется вновь использовать A/THR — установить рычаги в соответствующий рабочий detent (обычно CL при двух работающих двигателях, MCT при OEI) и вновь активировать A/THR согласно FCOM; проверить FMA.</li></ol><p class="note">TOGA LK ≠ THR LK. TOGA LK — удержание TOGA после α FLOOR; THR LK — фиксация текущей тяги при определённых непреднамеренных отключениях A/THR. Не использовать удержание I/D более 15 s как обычный способ выхода. Не путать отключение A/THR с кнопкой AP disconnect.</p><p>В модели выше добавлены кнопки I/D и восстановления A/THR. Они показывают логику FMA, а не заменяют процедуру FCOM.</p></section><section id="speed"><div class="eyebrow">05 / Overspeed</div><h2>High Speed Protection</h2><p>VMO 350 kt / MMO 0.82 — типичные эксплуатационные ограничения. Overspeed Warning и активация HSP — разные события. HSP не является жёстким ограничителем VMO/MMO.</p><label><input type="checkbox" id="hspActive"> Условно активировать HSP (не расчёт реального порога)</label><div class="readout" id="hspStatus">HSP inactive</div><p>При активной HSP появляется nose-up demand, уменьшается nose-down authority, AP отключается, ограничивается THS и на распространённом стандарте крен ограничивается 40° с возвратом к нулю. <a href="#bank" id="hspLink">Посмотреть реакцию по крену</a>.</p></section>
-<section id="speedref"><div class="eyebrow">05A / Speed thresholds</div><h2>High Speed — численные пороги</h2><div class="tablewrap"><table><thead><tr><th>Событие</th><th>IAS</th><th>Mach</th></tr></thead><tbody><tr><td>VMO / MMO</td><td>350 kt</td><td>0.82</td></tr><tr><td>Overspeed warning</td><td>VMO + 4 = 354 kt</td><td>MMO + 0.006 = 0.826</td></tr><tr><td>Маркер HSP на PFD*</td><td>VMO + 6 = 356 kt</td><td>MMO + 0.01 = 0.83</td></tr><tr><td>AP disconnect*</td><td>VMO + 15 = 365 kt</td><td>MMO + 0.04 = 0.86</td></tr></tbody></table></div><p>* Пример одного из классических стандартов. HSP учитывает ускорение и пространственное положение; отметка скорости не является универсальным единственным порогом. AP может оставаться включённым при обычном overspeed, и HSP управления в этот момент не активна на соответствующих версиях. Некоторые старые описания связывают disconnect непосредственно с активацией HSP.</p><p>При HSP ограничивается носовая команда вниз, появляется nose-up demand; на одном стандарте THS ограничен между положением при входе в защиту и 11° nose-up. Боковая команда: max 40°, отпускание — возврат к 0°. При снижении скорости ниже VMO/MMO защита прекращается. Overspeed warning также имеет гистерезис до VMO/MMO.</p><p class="note">Не смешивай 354 kt (warning), 356 kt (типовой marker) и 365 kt (типовой AP disconnect). При кратком overspeed AP не следует отключать только в ожидании HSP; руководствуйся FCOM/FCTM и материалом Airbus Safety First.</p></section><section id="laws"><div class="eyebrow">06 / Reconfiguration</div><h2>Flight Control Laws</h2><label for="law">Выбери закон управления</label><select id="law"><option value="0">Normal Law</option><option value="1">Alternate — reduced protections</option><option value="2">Alternate — without reduced protections</option><option value="3">Direct Law</option></select><div class="tablewrap"><table><thead><tr><th>Функция</th><th>Доступность (типовая)</th></tr></thead><tbody id="lawTable"></tbody></table></div><p class="muted">Классическая конфигурация. На модернизированных самолётах Airbus есть дополнительные возможности Alternate Law; см. актуальный FCOM и источник ниже. Stability можно преодолеть управляющей командой, protection ограничивает её.</p></section>
-<section id="lawref"><div class="eyebrow">06A / Reconfiguration</div><h2>Alternate, Direct, Abnormal Attitude</h2><details open><summary>Alternate Law — классический стандарт</summary><p>Load factor limitation сохраняется. При reduced protections low-speed stability обычно появляется за 5–10 kt до stall warning; high-speed stability создаёт nose-up demand в области overspeed. Команды stability преодолимы пилотом. Без reduced protections обе speed stability отсутствуют. Stall warning и overspeed warning при достоверных данных остаются. На многих классических бортах при выпуске шасси pitch переходит в Direct Law; зависит от отказа.</p><p>После соответствующих деградаций могут действовать ограниченные VMO/MMO (например 320 kt; иногда M 0.77). Не использовать эти значения как универсальные — смотреть ECAM/STATUS и FCOM. Новые ELAC могут сохранять дополнительные pitch/bank функции.</p></details><details><summary>Direct Law / Mechanical Backup</summary><p>Direct Law: stick-to-surface relationship с изменяемыми gains, без основных envelope protections и autotrim. PFD USE MAN PITCH TRIM. На классическом стандарте maximum roll rate около 30°/s clean или 25°/s со slats extended. Mechanical Backup на соответствующих CEO: ручной THS и rudder, PFD MAN PITCH TRIM ONLY.</p></details><details open><summary>Abnormal Attitude Law — пороги</summary><div class="tablewrap"><table><thead><tr><th>Параметр</th><th>Пример классического стандарта</th></tr></thead><tbody><tr><td>Pitch</td><td>&gt;50° up / &gt;30° down</td></tr><tr><td>Bank</td><td>&gt;125°</td></tr><tr><td>AOA</td><td>&gt;30° или &lt;−10° (A320); &lt;−15° на отдельных других моделях</td></tr><tr><td>IAS</td><td>&gt;440 kt; &lt;60 kt либо &lt;70–90 kt по тангажу и standard</td></tr><tr><td>Mach</td><td>&gt;0.91; на раннем стандарте также &lt;0.1</td></tr></tbody></table></div><p>Во время реконфигурации: pitch alternate с load factor limitation без autotrim; roll full-authority direct; yaw mechanical (классический стандарт). После восстановления — pitch alternate с autotrim, roll direct, yaw alternate; Normal Law автоматически не возвращается. На описанном классическом варианте выпуск шасси не вызывает дополнительного перехода pitch в Direct Law.</p></details></section><section id="extra"><div class="eyebrow">07 / Additional functions</div><h2>Другие функции защиты</h2><details><summary>Low Energy Warning — SPEED SPEED SPEED</summary><p>«SPEED SPEED SPEED» — предупреждение, а не автоматическая прибавка тяги. FAC учитывает конфигурацию, скорость/замедление и FPA. Типовая доступность CONF 2/3/FULL, 100–2000 ft RA. На классическом стандарте повтор через 5 s.</p><p>Inhibited: TOGA selected; вне диапазона 100–2000 ft RA; active Alpha Floor или GPWS alert; Alternate/Direct Law; both RA failed. Обычно появляется перед Alpha Floor при замедлении, если она не активирована иной логикой. Скорость срабатывания не фиксирована.</p></details><details><summary>Alpha Lock / Automatic Flap Retraction</summary><p><strong>A-LOCK</strong> — при выборе FLAPS 0 блокирует slat retraction: AOA &gt;8.5° <b>OR</b> IAS &lt;148 kt; снимается при AOA &lt;7.6° <b>AND</b> IAS &gt;154 kt (один распространённый A320 стандарт). Если lever уже 0, новая блокировка не активируется; на земле при IAS &lt;60 kt — inhibition. A-LOCK — зелёная пульсирующая индикация на E/WD в приведённом FCOM (не голубая).</p><p>На другом стандарте из FCOM 2021: 8.0° / 165 kt при активации и 7.1° / 171 kt при снятии, причём логика снятия OR. Проверяй effectivity, не смешивай варианты.</p><p>Automatic Flap Retraction: CONF 1+F → CONF 1 при 210 kt; slats остаются, lever не меняется. У некоторых версий при снижении до 100 kt предусмотрен автоматический выпуск flaps в соответствующих условиях. Не универсальная VFE protection.</p></details><details><summary>Rudder Travel Limitation / Speedbrake Inhibition</summary><p>Rudder Travel Limitation: ограничивает допустимое отклонение руля с ростом скорости; не защищает от всех быстрых знакопеременных перекладок педалей.</p><p>Speedbrake inhibition (пример стандарта): SEC1+SEC3 fault; неисправность одного elevator; High AOA Protection; CONF FULL (на части бортов 3 или FULL); thrust levers выше MCT; Alpha Floor active. Проверяй вариант DSC-27.</p></details><details><summary>Tail Strike Prevention / AP/FD Speed Protection</summary><p>На распространённых CEO rotation law в основном связан с командой elevator и ограничением pitch rate; на NEO используется pitch rate demand и, в зависимости от стандарта, функция tailstrike prevention. Она не исключает удар хвостом при любых действиях. На оборудованных версиях доступны pitch limit indicator и предупреждение PITCH PITCH.</p><p>AP/FD speed protection — функция FMGS, отличная от EFCS HSP. Числа и режимы см. <a href="#modes">Mode Reversions</a>.</p></details><details><summary>Abnormal Attitude Law / Mechanical Backup</summary><p>Abnormal Attitude Law меняет характер управляющих команд для восстановления из экстремального пространственного положения. Mechanical Backup предназначен для временного сохранения управляемости через THS и rudder на соответствующих стандартах. Точная логика — по FCOM.</p></details></section>
-<section id="fd"><div class="eyebrow">08 / Flight Director</div><h2>Когда исчезают и возвращаются FD bars?</h2><div class="tablewrap"><table><thead><tr><th>Параметр</th><th>FD removed / AP disconnect*</th><th>FD return**</th></tr></thead><tbody><tr><td>Pitch up</td><td>&gt; +25°</td><td>≤ +22°</td></tr><tr><td>Pitch down</td><td>&lt; −13°</td><td>≥ −10°</td></tr><tr><td>Bank (absolute)</td><td>&gt;45°</td><td>&lt;40°</td></tr></tbody></table></div><p>* Классический Normal Law с доступными защитами. ** Если FD остаются выбраны ON, guidance достоверен и нет других причин его удаления. После выхода из excessive attitude AP сам не включается. FD suppression и фактическое disengagement FD при speed protection — разные события.</p><div class="split fdread"><svg viewBox="0 0 280 230" role="img" aria-label="Учебная индикация FD"><defs><clipPath id="fdClip"><circle cx="140" cy="110" r="95"/></clipPath></defs><circle cx="140" cy="110" r="104" fill="#09131c" stroke="#617589"/><g clip-path="url(#fdClip)"><g id="fdSky"><rect x="-300" y="-350" width="880" height="460" fill="#347fba"/><rect x="-300" y="110" width="880" height="460" fill="#99643e"/><path d="M-300 110H580" stroke="white" stroke-width="3"/><path d="M117 80h46 M126 95h28 M126 125h28 M117 140h46" stroke="white" stroke-width="2"/></g></g><g id="fdBars" stroke="#5bff7f" stroke-width="3"><path d="M140 65V155M88 110H192"/></g><path d="M66 110H113v8 M214 110H167v8" stroke="#ffdc57" stroke-width="4" fill="none"/><rect x="136" y="106" width="8" height="8" fill="#ffdc57"/></svg><div><label for="fdPitch">Pitch: <output id="fdPitchVal">0°</output></label><input id="fdPitch" type="range" min="-35" max="40" value="0"><label for="fdBank">Bank: <output id="fdBankVal">0°</output></label><input id="fdBank" type="range" min="-80" max="80" value="0"><div class="readout" id="fdStatus" aria-live="polite"></div><button id="fdReset">Сброс / условный AP ON</button></div></div><p class="muted">Проверь гистерезис: pitch 26° → 24° → 22°; bank 46° → 42° → 39°. Модель использует фактические углы, не sidestick demand. Она не моделирует остальные причины AP/FD disconnect.</p></section>
-<section id="modes"><div class="eyebrow">09 / ATA 22 Flight Guidance</div><h2>Mode Reversions</h2><p>Mode reversion — автоматическая смена режима, когда текущий режим больше не совместим с выбранной целью или условиями. Смотри FMA, а не только положение ручек FCU.</p><div class="refgrid"><div><b>10 s</b><small>Типичная белая рамка нового режима / flashing FD при V/S reversion</small></div><div><b>45 s</b><small>Окно использования предвыбранного V/S/FPA на затронутых стандартах</small></div><div><b>&gt;250 ft</b><small>Изменение цели в ALT* на классическом стандарте</small></div></div><div class="tablewrap"><table><thead><tr><th>До</th><th>Событие</th><th>После (типично)</th></tr></thead><tbody><tr><td>CLB / OP CLB</td><td>FCU altitude ниже текущей высоты</td><td>V/S или FPA; A/THR SPEED</td></tr><tr><td>DES / OP DES</td><td>FCU altitude выше текущей высоты</td><td>V/S или FPA; A/THR SPEED</td></tr><tr><td>ALT*</td><td>Изменение FCU altitude более 250 ft</td><td>V/S / FPA</td></tr><tr><td>CLB + NAV</td><td>NAV loss / выбор HDG(TRK)</td><td>OP CLB + HDG(TRK)</td></tr><tr><td>DES + NAV</td><td>NAV loss / выбор HDG(TRK)</td><td>V/S(FPA) + HDG(TRK), SPEED</td></tr><tr><td>NAV</td><td>Discontinuity / потеря NAV при отсутствии требуемого lateral action</td><td>HDG / TRK, в зависимости от условий</td></tr><tr><td>FINAL APP / G/S</td><td>Потеря соответствующего guidance</td><td>В применимых случаях V/S/FPA; lateral mode зависит от доступных сигналов</td></tr><tr><td>SRS</td><td>Выбор selected speed экипажем</td><td>На соответствующем стандарте OP CLB; проверить FMA</td></tr><tr><td>EXP CLB / EXP DES</td><td>Выбор selected speed</td><td>Соответствующий open mode на оборудованных версиях</td></tr></tbody></table></div><p class="note">Для reversion к V/S или FPA характерны triple click, flashing FD и белая рамка нового режима. Не каждое штатное изменение FMA — reversion и не каждое событие сопровождается одинаковыми сигналами. ALT* — режим захвата высоты; ALT — удержание.</p><h3>Интерактивный тренажёр FMA</h3><label for="mrScenario">Выбери исходную ситуацию</label><select id="mrScenario"><option value="0">OP CLB: FCU altitude ниже текущей</option><option value="1">OP DES: FCU altitude выше текущей</option><option value="2">CLB + NAV: потеря NAV</option><option value="3">DES + NAV: потеря NAV</option><option value="4">ALT*: изменение цели более 250 ft</option><option value="5">G/S: потеря вертикального guidance</option><option value="6">FD-only climb: IAS VMAX +4</option><option value="7">FD-only descent: IAS VLS −2</option><option value="8">Excessive V/S climb: VLS</option><option value="9">Excessive V/S descent: VMAX</option></select><label><input id="mrPreset" type="checkbox"> Недавно предвыбран V/S −1500 ft/min (старый стандарт, &lt;45 s)</label><p class="muted">Иллюстративные исходные V/S: climb +1500, descent −1000 ft/min. Симуляция только выбранного сценария, не полный FMGS.</p><div id="mrFma" class="fma3" aria-live="polite"><span>THR CLB</span><span>OP CLB</span><span>NAV</span></div><div class="buttons"><button id="mrTrigger">Вызвать reversion / protection</button><button id="mrReset">Сброс</button></div><div class="readout" id="mrStatus"></div><h3>V/S / FPA target preselection — 45 секунд</h3><p>На затронутых стандартах, если reversion происходит в пределах 45 s после предвыбора или изменения V/S/FPA, может использоваться сохранённое значение вместо текущей вертикальной скорости. Например, после ухода на второй круг сохранённая отрицательная V/S может привести к неожиданной команде вниз. На новых стандартах Airbus предусмотрены изменения этой логики. Контролируй FMA и фактическую траекторию; см. официальный материал Airbus ниже.</p><h3>Speed protection — когда FD отключаются из-за скорости</h3><div class="tablewrap"><table><thead><tr><th>Исходное условие</th><th>Порог (пример)</th><th>Реакция</th></tr></thead><tbody><tr><td>AP OFF, FD ON, CLB/OP CLB/EXP CLB, A/THR thrust mode, команды FD не выдерживаются</td><td>VMAX +4 kt</td><td>Оба FD disengage; A/THR SPEED, тяга уменьшается.</td></tr><tr><td>AP OFF, FD ON, DES/OP DES/EXP DES, THR IDLE, команды FD не выдерживаются</td><td>VLS −2 kt; при speedbrakes порог ниже (например −19 в отдельных режимах, −17 в EXP DES)</td><td>Оба FD disengage; A/THR SPEED, тяга увеличивается.</td></tr><tr><td>V/S/FPA чрезмерный climb</td><td>VLS (либо VLS−5 при target VLS, по стандарту)</td><td>Ограничивается V/S/FPA для защиты скорости; режим остаётся V/S/FPA.</td></tr><tr><td>V/S/FPA чрезмерный descent</td><td>VMAX</td><td>Ограничивается descent rate; FMA amber flashing box/triple click на применимом стандарте.</td></tr></tbody></table></div><p>VMAX — текущая верхняя допустимая скорость с учётом применимых VMO/MMO, VFE и VLE. При ручном пилотировании без AP в V/S/FPA FMGS изменяет указания FD; это не физическое ограничение траектории. Если AP выключен и FD действительно disengaged в результате speed protection, не считать, что они автоматически вернутся при пересечении attitude thresholds: восстановление guidance проверяется по FCOM/FMA.</p><details><summary>Почему A/THR меняет режим?</summary><p>В OP CLB/OP DES и других speed-on-pitch modes тяга обычно фиксирована, а pitch поддерживает скорость. В V/S/FPA, ALT, G/S и других path-on-pitch modes pitch поддерживает траекторию, а A/THR регулирует speed. При отсутствии обоих AP/FD исправная активная A/THR обычно использует SPEED/MACH.</p></details></section>
-<section id="quick"><div class="eyebrow">10 / Interview numbers</div><h2>Все ключевые цифры в одной таблице</h2><div class="tablewrap"><table><thead><tr><th>Что</th><th>Запомнить*</th></tr></thead><tbody><tr><td>Load clean / extended</td><td>−1/+2.5 g · 0/+2 g</td></tr><tr><td>Pitch CONF 0–3 / FULL</td><td>+30/+25° · low speed +25/+20° · down −15°</td></tr><tr><td>Roll rate / bank hold / max</td><td>15°/s · 33° · 67°</td></tr><tr><td>Bank max α PROT / HSP</td><td>45° / 40°</td></tr><tr><td>FD removed pitch / bank</td><td>+25° / −13° / 45° (exceedance)</td></tr><tr><td>FD return pitch / bank</td><td>+22° / −10° / &lt;40°</td></tr><tr><td>AP α protection</td><td>α PROT +1°; below 100 ft on applicable standard α MAX</td></tr><tr><td>Alpha Floor availability</td><td>Lift-off → 100 ft RA approach</td></tr><tr><td>Long A/THR I/D</td><td>&gt;15 s → A/THR and α FLOOR lost remainder of flight</td></tr><tr><td>Low Energy Warning</td><td>100–2000 ft RA · CONF 2/3/FULL · repeat 5 s (standard)</td></tr><tr><td>VMO/MMO; warning</td><td>350/0.82; +4 kt/+0.006</td></tr><tr><td>HSP marker; AP disconnect</td><td>+6 kt/+0.01; +15 kt/+0.04 (standard)</td></tr><tr><td>Alpha Lock (classic)</td><td>8.5° OR &lt;148 kt → &lt;7.6° AND &gt;154 kt</td></tr><tr><td>Auto Flap Retraction</td><td>210 kt (typical 1+F → 1)</td></tr><tr><td>ALT* / V/S preselection</td><td>&gt;250 ft / 45 s</td></tr><tr><td>FD speed reversion</td><td>VMAX+4 / VLS−2 kt (no speedbrakes)</td></tr><tr><td>Abnormal attitude</td><td>+50/−30° pitch · 125° bank · &gt;440 kt · M&gt;0.91</td></tr></tbody></table></div><p class="muted">* Все цифры — справочные примеры конкретных классических стандартов, не универсальные для каждого A318/A319/A320/A321 CEO/NEO. Не заменяют действующую документацию оператора.</p></section><section id="quiz"><div class="eyebrow">11 / Technical interview</div><h2>Карточки для самопроверки</h2><small id="quizCount"></small><div class="meter"><div id="quizProgress"></div></div><div class="quiz"><h3 id="question"></h3><p id="answer" hidden></p></div><div class="buttons"><button id="prev">Назад</button><button id="reveal">Показать ответ</button><button id="next">Далее</button><button id="shuffle">Перемешать</button></div></section>
-<footer><h3>Источники и ограничения</h3><p><a href="https://safetyfirst.airbus.com/control-your-speed-in-cruise/">Airbus Safety First — Control Your Speed in Cruise</a><br><a href="https://safetyfirst.airbus.com/further-preventing-loss-of-control-in-flight/">Airbus Safety First — Further Preventing Loss of Control In-flight</a><br><a href="https://www.faa.gov/lessons_learned/transport_airplane/accidents/VT-EPN">FAA — A320 Flight Control design</a><br><a href="https://studylib.net/doc/27339533/a320-fcom-dsc-aircraft-systems-part2">FCOM reference (архивная копия, не контролируемая документация)</a><br><a href="https://safetyfirst.airbus.com/inappropriate-v-s-target-during-autoflight-mode-reversion/">Airbus Safety First — Inappropriate V/S Target during Autoflight Mode Reversion (45 s, enhancements)</a><br><a href="https://safetyfirst.airbus.com/management-of-overspeed-events-in-cruise/">Airbus Safety First — Management of Overspeed Events in Cruise</a><br><a href="https://studylib.net/doc/28044941/2.-fctm-21-may-25-edocs25763">FCTM 2025, архивная копия — A/THR / Alpha Floor</a><br><a href="https://www.scribd.com/document/549059967/fcom-main">FCOM DSC-22, классический стандарт — availability, mode reversions</a><br><a href="https://pdfcoffee.com/a320-fcom-dec-2021-pdf-free.html">FCOM 2021, архивная копия — DSC-22/27/31, effectivity, FD, flaps</a><br><a href="https://www.scribd.com/document/728260036/MODE-REVERSIONS">Mode reversions — справочная копия DSC-22_30-75</a><br><a href="https://www.faa.gov/lessons_learned/transport_airplane/accidents/VT-EPN">FAA — AOA protection principles</a></p><small>Для работы самого пособия интернет не нужен; ссылки на источники требуют подключения. Учебный материал, не заменяет актуальные FCOM/FCTM/QRH, SOP и тренажёрную подготовку.</small></footer></main>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="A320 Study">
+  <title>A320 Study v1.3</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#0b1420;--panel:#142233;--panel2:#0e1a27;--line:#304456;--text:#e7eef4;--muted:#a9bdcb;
+      --green:#67e3aa;--cyan:#79d5ff;--amber:#ffcd75;--red:#ff9b91;--white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    main{max-width:1180px;margin:auto;padding:24px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+    header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0 10px}
+    h2{font-size:25px;margin:0 0 12px}
+    h3{font-size:18px;margin:16px 0 6px}
+    p{margin:8px 0 14px}
+    small,.muted{color:var(--muted)}
+    .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+    nav a,button,.langbtn{border:1px solid var(--line);border-radius:9px;background:#203447;color:var(--text);padding:10px 14px;font:inherit;text-decoration:none;cursor:pointer;min-height:44px}
+    nav a:hover,button:hover,.langbtn:hover{border-color:var(--cyan)}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;scroll-margin-top:12px}
+    .split{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+    .split.equal{grid-template-columns:1fr 1fr}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .controls label{display:block;margin:12px 0 4px;font-weight:600}
+    .controls .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    input[type=range]{width:100%;accent-color:var(--cyan);min-height:36px}
+    select{width:100%;font:inherit;background:#0c1825;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}
+    .instrument{max-width:380px;width:100%;display:block;margin:auto}
+    .readout{background:#09131c;border-radius:10px;padding:12px 14px;margin:12px 0;color:var(--green);font-weight:600}
+    .warn{color:var(--amber)}
+    .bad{color:var(--red)}
+    .buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .tablewrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    td,th{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:var(--cyan)}
+    .yes{color:var(--green)} .no{color:var(--red)}
+    details{border-bottom:1px solid var(--line);padding:11px 0}
+    summary{cursor:pointer;font-weight:600}
+    .refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+    .refgrid>div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+    .refgrid b{display:block;font-size:24px;color:var(--green);line-height:1.1}
+    .fma3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#060c09;padding:8px;border-radius:8px;margin:10px 0;font:700 24px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#5bff7f;text-align:center}
+    .fma3 span{padding:12px 8px;border:1px solid #34473a;border-radius:6px;min-height:58px;display:grid;place-items:center}
+    .changed{outline:2px solid #ffffff;animation:flash 1s steps(2,end) 5}
+    .limit{color:var(--amber)}
+    @keyframes flash{50%{opacity:.3}}
+    .meter{height:14px;border-radius:9px;background:#09131c;overflow:hidden}
+    .meter div{height:100%;background:var(--cyan);transition:width .15s}
+    .quiz{min-height:135px;display:grid;align-content:center;padding:16px;background:#0d1925;border-radius:10px}
+    a{color:var(--cyan)}
+    .appbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+    .langswitch{display:flex;gap:8px;align-items:center}
+    .langbtn.active{background:#305271;border-color:var(--cyan)}
+    .installhelp{padding:10px 0}
+    .speedtape,.speedtape-vert{background:#09131c;border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+    .speedtape{height:96px;margin:14px 0 6px}
+    .speedtape-vert{width:120px;height:330px;margin:auto}
+    .speed-track{position:absolute;left:18px;right:18px;top:48px;border-top:3px solid #d7e5ef}
+    .v-track{position:absolute;top:14px;bottom:14px;left:58px;border-left:3px solid #d7e5ef}
+    .tick,.v-tick{position:absolute;color:var(--muted);font-size:11px}
+    .tick:before{content:'';position:absolute;top:18px;width:2px;height:18px;background:#7d8c99;left:50%;transform:translateX(-50%)}
+    .v-tick:before{content:'';position:absolute;left:0;top:50%;height:2px;width:18px;background:#7d8c99;transform:translateY(-50%)}
+    .tick .lbl{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap}
+    .v-tick .lbl{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap}
+    .slider-dot,.v-dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+    .slider-dot{top:39px;transform:translateX(-50%)}
+    .v-dot{left:49px;transform:translateY(50%)}
+    .note{border-left:3px solid var(--cyan);padding:8px 12px;background:#0d1925;margin:12px 0}
+    .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:10px 0}
+    .checklist label{display:flex;gap:8px;align-items:flex-start;background:var(--panel2);padding:10px;border-radius:10px;border:1px solid var(--line)}
+    .mini{font-size:13px}
+    .bigvalue{font-size:26px;font-weight:700;color:var(--green)}
+    .legend{display:flex;gap:10px;flex-wrap:wrap}
+    .legend span{display:inline-flex;gap:6px;align-items:center}
+    .swatch{width:12px;height:12px;border-radius:50%}
+    footer{padding:14px 0 28px}
+    @media(max-width:820px){.split,.split.equal,.grid2{grid-template-columns:1fr}section{padding:18px}main{padding:14px}header{padding-top:18px}}
+    @media print{body,section{background:#fff;color:#000}nav,button,input,select,.langswitch{display:none}section{break-inside:avoid}.muted,small{color:#555}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">A320 Family · Interactive study guide · v1.3</div>
+    <h1 data-i18n="title">Flight Envelope Protections & Autoflight</h1>
+    <p data-i18n="subtitle">Интерактивный конспект для подготовки к техническому интервью.</p>
+    <small data-i18n="disclaimer">Учебное веб‑приложение. Модели иллюстрируют логику работы систем и не заменяют FCOM/FCTM/QRH/SOP. Числа приведены для распространённых стандартов семейства A320 и могут отличаться по effectivity.</small>
+    <div class="appbar">
+      <small id="offlineStatus" role="status">Проверка офлайн-доступа…</small>
+      <div class="langswitch">
+        <small data-i18n="language">Language</small>
+        <button class="langbtn" id="langRu">RU</button>
+        <button class="langbtn" id="langEn">ENG</button>
+        <button id="installHelp" aria-expanded="false" data-i18n="installBtn">Установка на экран</button>
+      </div>
+    </div>
+    <div id="installInstructions" class="installhelp" hidden data-i18n="installHelpHtml"></div>
+    <nav>
+      <a href="#bank" data-i18n="nav.bank">Bank</a>
+      <a href="#pitch" data-i18n="nav.pitch">Pitch / Load</a>
+      <a href="#aoa" data-i18n="nav.aoa">AOA</a>
+      <a href="#floor" data-i18n="nav.floor">Alpha Floor</a>
+      <a href="#over" data-i18n="nav.over">Overspeed</a>
+      <a href="#fd" data-i18n="nav.fd">FD / AP</a>
+      <a href="#modes" data-i18n="nav.modes">Mode Reversions</a>
+      <a href="#laws" data-i18n="nav.laws">Laws</a>
+      <a href="#quick" data-i18n="nav.quick">Quick numbers</a>
+      <a href="#quiz" data-i18n="nav.quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <section id="bank">
+    <div class="eyebrow">01 / Lateral control</div>
+    <h2 data-i18n="bank.title">Bank Angle Protection & Spiral Stability</h2>
+    <div class="split equal">
+      <svg class="instrument" viewBox="0 0 330 300" role="img" aria-label="bank horizon">
+        <defs><clipPath id="clipbank"><circle cx="165" cy="145" r="112"/></clipPath></defs>
+        <circle cx="165" cy="145" r="126" fill="#090f17" stroke="#526579" stroke-width="2"/>
+        <g clip-path="url(#clipbank)">
+          <g id="bankHorizon">
+            <rect x="-200" y="-200" width="700" height="345" fill="#347fba"/>
+            <rect x="-200" y="145" width="700" height="350" fill="#99643e"/>
+            <path d="M-180 145H520" stroke="white" stroke-width="3"/>
+          </g>
+        </g>
+        <g stroke="#d9e4ee" stroke-width="2">
+          <path d="M165 20V31"/><path d="M105 35l6 10"/><path d="M60 80l10 6"/><path d="M225 35l-6 10"/><path d="M270 80l-10 6"/>
+        </g>
+        <path d="M165 36l-7 12h14z" fill="#fff"/>
+        <path d="M79 145h62v8 M251 145h-62v8" stroke="#ffdc57" stroke-width="5" fill="none"/>
+        <rect x="161" y="141" width="8" height="8" fill="#ffdc57"/>
+        <text id="bankSvg" x="165" y="236" text-anchor="middle" fill="white" font-size="24" font-weight="700">55°</text>
+        <text x="165" y="290" fill="#a9bdcb" text-anchor="middle" font-size="12">bank angle</text>
+      </svg>
+      <div class="controls">
+        <label for="bankMode" data-i18n="bank.mode">Режим защиты</label>
+        <select id="bankMode">
+          <option value="normal" data-i18n="bank.normal">Normal Law — 67°</option>
+          <option value="alpha" data-i18n="bank.alpha">High AOA Protection — 45°</option>
+          <option value="high" data-i18n="bank.high">High Speed Protection — 40°</option>
+        </select>
+        <label for="bankRange"><span data-i18n="bank.request">Запрашиваемый крен</span>: <output id="bankRequest">55°</output></label>
+        <input id="bankRange" type="range" min="-80" max="80" value="55">
+        <div class="readout" id="bankStatus"></div>
+        <div class="buttons">
+          <button id="release" data-i18n="bank.release">Отпустить sidestick</button>
+          <button id="bankReset" data-i18n="common.reset">Сброс</button>
+        </div>
+        <div class="refgrid">
+          <div><b>15°/s</b><small data-i18n="bank.ref1">Max roll rate</small></div>
+          <div><b>33°</b><small data-i18n="bank.ref2">Bank hold / возврат</small></div>
+          <div><b>67°</b><small data-i18n="bank.ref3">Max bank, Normal Law</small></div>
+          <div><b>45° / 40°</b><small data-i18n="bank.ref4">Limit in α PROT / HSP</small></div>
+        </div>
+        <p class="muted" data-i18n="bank.note">До 33° самолёт удерживает заданный крен. Выше 33° без удержания sidestick проявляется positive spiral static stability: возврат к 33°, а при HSP — к 0°.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pitch">
+    <div class="eyebrow">02 / Longitudinal control</div>
+    <h2 data-i18n="pitch.title">Pitch Attitude & Load Factor Limitation</h2>
+    <div class="split equal">
+      <div class="controls">
+        <label for="config" data-i18n="pitch.config">Конфигурация</label>
+        <select id="config">
+          <option value="clean">CONF 0</option>
+          <option value="extended">CONF 1 / 2 / 3</option>
+          <option value="full">CONF FULL</option>
+        </select>
+        <label><input type="checkbox" id="lowSpeed"> <span data-i18n="pitch.low">Условие малой скорости</span></label>
+        <label for="pitchRange"><span data-i18n="pitch.reqPitch">Запрашиваемый тангаж</span>: <output id="pitchRequest"></output></label>
+        <input id="pitchRange" type="range" min="-35" max="45" value="35">
+        <label for="gRange"><span data-i18n="pitch.reqG">Команда перегрузки</span>: <output id="gRequest"></output></label>
+        <input id="gRange" type="range" min="-2" max="4" step="0.1" value="3">
+        <div class="readout" id="pitchStatus"></div>
+      </div>
+      <div>
+        <svg class="instrument" viewBox="0 0 320 190" role="img" aria-label="pitch aircraft">
+          <path d="M15 95H305" stroke="#a9bdcb" stroke-dasharray="5 4"/>
+          <g id="planePitch" transform="rotate(-30 160 95)">
+            <path d="M45 98L32 75H48L65 90H245Q274 90 280 100Q275 109 250 109H65Z" fill="#c2d1dd"/>
+            <path d="M138 101L101 136H121L183 102Z" fill="#768fa3"/>
+            <ellipse cx="140" cy="123" rx="20" ry="8" fill="#c2d1dd"/>
+            <path d="M250 93L262 98H245Z" fill="#1c3447"/>
+          </g>
+          <text id="pitchSvg" x="160" y="176" text-anchor="middle" font-size="22" fill="#67e3aa">30°</text>
+        </svg>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th data-i18n="pitch.tblConf">Configuration</th><th data-i18n="pitch.tblPitch">Pitch limits</th><th data-i18n="pitch.tblG">Load factor</th></tr></thead>
+            <tbody>
+              <tr><td>CONF 0</td><td>+30° / +25° low speed / −15°</td><td>−1 to +2.5 g</td></tr>
+              <tr><td>CONF 1–3</td><td>+30° / +25° low speed / −15°</td><td>0 to +2 g</td></tr>
+              <tr><td>CONF FULL</td><td>+25° / +20° low speed / −15°</td><td>0 to +2 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aoa">
+    <div class="eyebrow">03 / Angle of attack</div>
+    <h2 data-i18n="aoa.title">High AOA Protection + Speed Scale</h2>
+    <div class="split">
+      <div>
+        <svg class="instrument" viewBox="0 0 360 170" role="img" aria-label="aoa curve">
+          <path d="M35 140H336M35 140V18" stroke="#a9bdcb" fill="none"/>
+          <path d="M38 129Q145 65 207 38Q255 16 296 64Q316 87 325 107" stroke="#79d5ff" fill="none" stroke-width="3"/>
+          <path d="M156 140V79M220 140V47M270 140V77" stroke="#ffcd75" stroke-dasharray="4 4"/>
+          <text x="156" y="158" text-anchor="middle" font-size="11" fill="#ffcd75">α PROT</text>
+          <text x="220" y="158" text-anchor="middle" font-size="11" fill="#ffcd75">α MAX</text>
+          <text x="272" y="158" text-anchor="middle" font-size="11" fill="#ff9b91">STALL</text>
+          <text x="20" y="18" fill="#a9bdcb" font-size="12">CL</text>
+          <circle id="aoaDot" cx="120" cy="92" r="6" fill="#67e3aa"/>
+          <text x="333" y="170" text-anchor="end" fill="#a9bdcb" font-size="11">AOA →</text>
+        </svg>
+        <div class="speedtape" id="aoaTape">
+          <div class="speed-track"></div>
+          <div class="tick" style="left:20%"><div class="lbl">VLS<br>160</div></div>
+          <div class="tick" style="left:42%"><div class="lbl">α PROT<br>145</div></div>
+          <div class="tick" style="left:55%"><div class="lbl">α MAX<br>133</div></div>
+          <div class="tick" style="left:70%"><div class="lbl">STALL<br>118</div></div>
+          <div class="slider-dot" id="aoaSpeedDot" style="left:10%"></div>
+        </div>
+        <div class="legend mini">
+          <span><i class="swatch" style="background:var(--green)"></i><span data-i18n="aoa.legend1">Текущая условная скорость</span></span>
+          <span><i class="swatch" style="background:var(--amber)"></i><span data-i18n="aoa.legend2">Пороговые маркеры</span></span>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="aoaStage" data-i18n="aoa.stage">Исходное состояние</label>
+        <select id="aoaStage">
+          <option value="normal" data-i18n="aoa.stage1">Ниже α PROT</option>
+          <option value="active" data-i18n="aoa.stage2">Alpha Prot active</option>
+        </select>
+        <label for="alphaStick"><span data-i18n="aoa.stick">Продольный sidestick</span>: <output id="alphaInput"></output></label>
+        <input id="alphaStick" type="range" min="0" max="100" value="40">
+        <label for="aoaValue"><span data-i18n="aoa.slider">Условный уровень AOA</span>: <output id="aoaValueOut"></output></label>
+        <input id="aoaValue" type="range" min="0" max="100" value="35">
+        <div class="readout" id="aoaStatus"></div>
+        <div class="refgrid">
+          <div><b id="aoaSpeedRead">171 kt</b><small data-i18n="aoa.speedRead">Speed on scale</small></div>
+          <div><b>AP OFF</b><small data-i18n="aoa.apoff">AP disconnect near α PROT + 1° on classic standard</small></div>
+          <div><b>45°</b><small data-i18n="aoa.bank">Bank limit during α PROT</small></div>
+          <div><b>SBK RETRACT</b><small data-i18n="aoa.sbk">Speedbrakes retract</small></div>
+        </div>
+        <p class="muted" data-i18n="aoa.note">На этой модели ползунок скорости «скользит» по шкале при увеличении AOA, чтобы наглядно показать приближение к VLS, α PROT, α MAX и stall. Это учебная визуализация, а не реальный алгоритм FAC/ELAC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="floor">
+    <div class="eyebrow">04 / Autothrust</div>
+    <h2 data-i18n="floor.title">Alpha Floor → TOGA LK</h2>
+    <div class="split equal">
+      <div>
+        <div class="fma3" id="floorFma"><span>SPEED</span><span>V/S</span><span>NAV</span></div>
+        <div class="readout" id="floorStatus"></div>
+        <div class="note" data-i18n="floor.exitNote"><strong>Выход из TOGA LK:</strong> после стабилизации ситуации кратко нажать instinctive disconnect, затем вручную установить нужную тягу; при необходимости затем заново включить A/THR по FCOM.</div>
+      </div>
+      <div>
+        <div class="buttons">
+          <button id="floorOn" data-i18n="floor.btn1">Alpha Floor active</button>
+          <button id="floorOff" data-i18n="floor.btn2">Условия больше не выполнены</button>
+          <button id="floorID" data-i18n="floor.btn3">Instinctive Disconnect</button>
+          <button id="floorRearm" data-i18n="floor.btn4">A/THR ON (условно)</button>
+          <button id="floorReset" data-i18n="common.reset">Сброс</button>
+        </div>
+        <div class="checklist mini">
+          <label><input type="checkbox" id="afGround"><span data-i18n="floor.chk1">On ground</span></label>
+          <label><input type="checkbox" id="afAlt"><span data-i18n="floor.chk2">Alternate / Direct Law</span></label>
+          <label><input type="checkbox" id="afFail"><span data-i18n="floor.chk3">Critical computer failure combination</span></label>
+          <label><input type="checkbox" id="afOEI"><span data-i18n="floor.chk4">OEI with slats/flaps out (classic std)</span></label>
+          <label><input type="checkbox" id="afHeld"><span data-i18n="floor.chk5">I/D held &gt;15 s</span></label>
+          <label><input type="checkbox" id="afMach"><span data-i18n="floor.chk6">Above M 0.60 (effectivity-dependent)</span></label>
+          <label><input type="checkbox" id="afOff"><span data-i18n="floor.chk7">A/THR initially OFF</span></label>
+        </div>
+        <div class="readout" id="afAvail"></div>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th data-i18n="floor.tbl1">Condition</th><th data-i18n="floor.tbl2">Typical logic</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="floor.row1a">Availability window</td><td data-i18n="floor.row1b">Typically available after lift-off; inhibited below 100 ft RA on landing.</td></tr>
+          <tr><td data-i18n="floor.row2a">A/THR initially OFF</td><td data-i18n="floor.row2b">Alpha Floor may still command TOGA if function is available.</td></tr>
+          <tr><td data-i18n="floor.row3a">I/D held more than 15 s</td><td data-i18n="floor.row3b">A/THR and Alpha Floor lost for the remainder of the flight on classic standard.</td></tr>
+          <tr><td data-i18n="floor.row4a">A.FLOOR vs TOGA LK</td><td data-i18n="floor.row4b">A.FLOOR = condition active; TOGA LK = condition gone, TOGA remains latched.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="over">
+    <div class="eyebrow">05 / High speed</div>
+    <h2 data-i18n="over.title">Overspeed + Speed Scale</h2>
+    <div class="split equal">
+      <div>
+        <div class="speedtape-vert" id="overTape">
+          <div class="v-track"></div>
+          <div class="v-tick" style="bottom:248px"><div class="lbl">AP OFF<br>365</div></div>
+          <div class="v-tick" style="bottom:214px"><div class="lbl">HSP<br>356</div></div>
+          <div class="v-tick" style="bottom:190px"><div class="lbl">OVSPD<br>354</div></div>
+          <div class="v-tick" style="bottom:146px"><div class="lbl">VMO<br>350</div></div>
+          <div class="v-dot" id="overDot" style="bottom:120px"></div>
+        </div>
+        <p class="muted mini" data-i18n="over.tapeNote">Шкала IAS сделана для наглядности: видно последовательность VMO → overspeed warning → HSP marker → AP disconnect. Mach дан отдельным числом справа.</p>
+      </div>
+      <div class="controls">
+        <label for="overSpeed"><span data-i18n="over.slider1">Условная IAS</span>: <output id="overSpeedOut"></output></label>
+        <input id="overSpeed" type="range" min="320" max="380" value="345">
+        <label for="overMach"><span data-i18n="over.slider2">Условный Mach</span>: <output id="overMachOut"></output></label>
+        <input id="overMach" type="range" min="0.78" max="0.88" step="0.001" value="0.812">
+        <div class="readout" id="overStatus"></div>
+        <div class="refgrid">
+          <div><b>350 / 0.82</b><small>VMO / MMO</small></div>
+          <div><b>354 / 0.826</b><small data-i18n="over.ref1">Overspeed warning</small></div>
+          <div><b>356 / 0.83</b><small data-i18n="over.ref2">HSP marker (common std)</small></div>
+          <div><b>365 / 0.86</b><small data-i18n="over.ref3">AP disconnect (common training value)</small></div>
+        </div>
+        <p class="muted" data-i18n="over.note">HSP не является жёстким ограничителем в точке VMO/MMO. Она создаёт nose‑up demand, уменьшает nose‑down authority, ограничивает THS и снижает bank limit до 40° на распространённом стандарте.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fd">
+    <div class="eyebrow">06 / Flight Director</div>
+    <h2 data-i18n="fd.title">FD / AP Attitude Gates</h2>
+    <div class="split equal">
+      <svg class="instrument" viewBox="0 0 360 320" role="img" aria-label="flight director horizon">
+        <defs><clipPath id="fdClip"><circle cx="180" cy="140" r="120"/></clipPath></defs>
+        <circle cx="180" cy="140" r="130" fill="#09111a" stroke="#526579" stroke-width="2"/>
+        <g stroke="#d9e4ee" stroke-width="2">
+          <path d="M180 18V30"/>
+          <path d="M118 33l6 10"/>
+          <path d="M72 78l10 6"/>
+          <path d="M242 33l-6 10"/>
+          <path d="M288 78l-10 6"/>
+        </g>
+        <text x="73" y="72" font-size="11" fill="#a9bdcb">45°</text>
+        <text x="275" y="72" font-size="11" fill="#a9bdcb">45°</text>
+        <text x="102" y="30" font-size="11" fill="#a9bdcb">40°</text>
+        <text x="232" y="30" font-size="11" fill="#a9bdcb">40°</text>
+        <path d="M180 36l-7 12h14z" fill="#fff"/>
+        <g clip-path="url(#fdClip)">
+          <g id="fdSky">
+            <rect x="-220" y="-250" width="760" height="390" fill="#347fba"/>
+            <rect x="-220" y="140" width="760" height="420" fill="#99643e"/>
+            <path d="M-220 140H540" stroke="#fff" stroke-width="3"/>
+            <g stroke="#ffffff" fill="#ffffff" font-size="12">
+              <path d="M130 80H230"/><text x="110" y="84">+25</text><text x="236" y="84">FD out</text>
+              <path d="M140 98H220"/><text x="110" y="102">+22</text><text x="226" y="102">FD back</text>
+              <path d="M140 178H220"/><text x="110" y="182">−10</text><text x="226" y="182">FD back</text>
+              <path d="M130 196H230"/><text x="110" y="200">−13</text><text x="236" y="200">FD out</text>
+              <path d="M150 120H210"/><path d="M150 160H210"/>
+            </g>
+          </g>
+          <g id="fdBars" stroke="#5bff7f" stroke-width="4" fill="none">
+            <path d="M180 48V110"/>
+            <path d="M110 140H162"/>
+            <path d="M198 140H250"/>
+          </g>
+        </g>
+        <path d="M94 140h68v8 M266 140h-68v8" stroke="#ffdc57" stroke-width="5" fill="none"/>
+        <rect x="176" y="136" width="8" height="8" fill="#ffdc57"/>
+        <text id="fdPitchBank" x="180" y="292" text-anchor="middle" font-size="18" fill="#67e3aa">Pitch 0° · Bank 0°</text>
+      </svg>
+      <div class="controls">
+        <label for="fdPitch"><span data-i18n="fd.slider1">Pitch attitude</span>: <output id="fdPitchVal"></output></label>
+        <input id="fdPitch" type="range" min="-20" max="30" value="0">
+        <label for="fdBank"><span data-i18n="fd.slider2">Bank angle</span>: <output id="fdBankVal"></output></label>
+        <input id="fdBank" type="range" min="-55" max="55" value="0">
+        <div class="readout" id="fdStatus"></div>
+        <div class="buttons"><button id="fdReset" data-i18n="common.reset">Сброс</button></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th data-i18n="fd.tbl1">Parameter</th><th data-i18n="fd.tbl2">FD removed / AP disconnect</th><th data-i18n="fd.tbl3">FD return</th></tr></thead>
+            <tbody>
+              <tr><td>Pitch up</td><td>&gt; +25°</td><td>≤ +22°</td></tr>
+              <tr><td>Pitch down</td><td>&lt; −13°</td><td>≥ −10°</td></tr>
+              <tr><td>|Bank|</td><td>&gt; 45°</td><td>&lt; 40°</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="eyebrow">07 / Flight Guidance</div>
+    <h2 data-i18n="modes.title">Mode Reversions</h2>
+    <p data-i18n="modes.intro">Mode reversion — автоматическая смена режима, когда прежний mode больше не может безопасно выполняться. Следи за FMA, triple click, flashing FD и белой рамкой нового режима.</p>
+    <div class="refgrid">
+      <div><b>10 s</b><small data-i18n="modes.r1">Typical boxing / attention cue</small></div>
+      <div><b>45 s</b><small data-i18n="modes.r2">Preselected V/S memory issue discussed by Airbus</small></div>
+      <div><b>&gt;250 ft</b><small data-i18n="modes.r3">ALT* change trigger on common standard</small></div>
+      <div><b>SPEED</b><small data-i18n="modes.r4">A/THR mode after many vertical reversions</small></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label for="mrScenario" data-i18n="modes.choose">Выбери сценарий</label>
+        <select id="mrScenario">
+          <option value="0" data-i18n="modes.sc1">OP CLB + incompatible altitude selection</option>
+          <option value="1" data-i18n="modes.sc2">OP DES + incompatible altitude selection</option>
+          <option value="2" data-i18n="modes.sc3">CLB + NAV lost</option>
+          <option value="3" data-i18n="modes.sc4">DES + NAV lost</option>
+          <option value="4" data-i18n="modes.sc5">ALT* + FCU altitude change &gt;250 ft</option>
+          <option value="5" data-i18n="modes.sc6">G/S guidance lost</option>
+          <option value="6" data-i18n="modes.sc7">AP OFF, FD only, climb overspeed</option>
+          <option value="7" data-i18n="modes.sc8">AP OFF, FD only, descent low speed</option>
+          <option value="8" data-i18n="modes.sc9">V/S too high near VLS</option>
+          <option value="9" data-i18n="modes.sc10">V/S too high near VMAX</option>
+        </select>
+        <label><input type="checkbox" id="mrPreset"> <span data-i18n="modes.preset">Use preselected V/S within 45 s memory window</span></label>
+        <div class="buttons">
+          <button id="mrTrigger" data-i18n="modes.trigger">Trigger reversion</button>
+          <button id="mrReset" data-i18n="common.reset">Сброс</button>
+        </div>
+      </div>
+      <div>
+        <div class="fma3" id="mrFma"><span>THR CLB</span><span>OP CLB</span><span>NAV</span></div>
+        <div class="readout" id="mrStatus"></div>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th data-i18n="modes.tbl1">Typical trigger</th><th data-i18n="modes.tbl2">Typical reversion</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="modes.t1a">Open climb or descent no longer compatible with selected altitude</td><td data-i18n="modes.t1b">A/THR → SPEED, vertical mode → V/S or FPA</td></tr>
+          <tr><td data-i18n="modes.t2a">Managed CLB loses NAV</td><td data-i18n="modes.t2b">CLB → OP CLB, NAV → HDG/TRK</td></tr>
+          <tr><td data-i18n="modes.t3a">Managed DES loses NAV</td><td data-i18n="modes.t3b">DES → V/S or FPA, NAV → HDG/TRK</td></tr>
+          <tr><td data-i18n="modes.t4a">AP OFF, FD only, speed outside limits</td><td data-i18n="modes.t4b">FD may disappear, A/THR → SPEED if available</td></tr>
+          <tr><td data-i18n="modes.t5a">Excessive V/S or FPA near VLS / VMAX</td><td data-i18n="modes.t5b">Guidance limits actual V/S; selected mode may stay active</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="laws">
+    <div class="eyebrow">08 / Reconfiguration</div>
+    <h2 data-i18n="laws.title">Flight Control Laws</h2>
+    <label for="law" data-i18n="laws.choose">Выбери закон управления</label>
+    <select id="law">
+      <option value="0">Normal Law</option>
+      <option value="1">Alternate — reduced protections</option>
+      <option value="2">Alternate — without reduced protections</option>
+      <option value="3">Direct Law</option>
+    </select>
+    <div class="tablewrap"><table><thead><tr><th data-i18n="laws.tbl1">Function</th><th data-i18n="laws.tbl2">Typical availability</th></tr></thead><tbody id="lawTable"></tbody></table></div>
+    <details open><summary data-i18n="laws.more1">Abnormal Attitude Law</summary><p data-i18n="laws.more1b">Типичные пороги классического стандарта: pitch up &gt;50°, pitch down &lt;−30°, bank &gt;125°, excessive AOA / high speed. После recovery Normal Law автоматически не восстанавливается.</p></details>
+    <details><summary data-i18n="laws.more2">Flare Mode</summary><p data-i18n="laws.more2b">На распространённом стандарте у flare law: на 50 ft THS freezes; примерно с 30 ft система вводит постепенный nose‑down demand к опорному значению около −2° за 8 s.</p></details>
+  </section>
+
+  <section id="quick">
+    <div class="eyebrow">09 / Quick memory</div>
+    <h2 data-i18n="quick.title">Key Numbers in One Table</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th data-i18n="quick.tbl1">Item</th><th data-i18n="quick.tbl2">Remember</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="quick.q1a">Load factor clean / extended</td><td>−1…+2.5 g / 0…+2 g</td></tr>
+          <tr><td data-i18n="quick.q2a">Pitch limits</td><td>+30° / +25° low speed; FULL +25° / +20°; down −15°</td></tr>
+          <tr><td data-i18n="quick.q3a">Roll rate / bank hold / max</td><td>15°/s / 33° / 67°</td></tr>
+          <tr><td data-i18n="quick.q4a">Bank in α PROT / HSP</td><td>45° / 40°</td></tr>
+          <tr><td data-i18n="quick.q5a">FD removed / return pitch up</td><td>&gt;+25° / ≤+22°</td></tr>
+          <tr><td data-i18n="quick.q6a">FD removed / return pitch down</td><td>&lt;−13° / ≥−10°</td></tr>
+          <tr><td data-i18n="quick.q7a">FD removed / return bank</td><td>&gt;45° / &lt;40°</td></tr>
+          <tr><td data-i18n="quick.q8a">VMO / MMO</td><td>350 kt / 0.82</td></tr>
+          <tr><td data-i18n="quick.q9a">Overspeed warning / HSP / AP OFF</td><td>354 kt · 356 kt · 365 kt (common values)</td></tr>
+          <tr><td data-i18n="quick.q10a">A‑LOCK logic</td><td>&gt;8.5° OR &lt;148 kt · release &lt;7.6° AND &gt;154 kt</td></tr>
+          <tr><td data-i18n="quick.q11a">Automatic flap retraction</td><td>1+F → 1 at 210 kt (common standard)</td></tr>
+          <tr><td data-i18n="quick.q12a">Alpha Floor notable numbers</td><td>Unavailable below 100 ft RA on landing; I/D &gt;15 s = function lost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="eyebrow">10 / Technical interview</div>
+    <h2 data-i18n="quiz.title">Flashcards</h2>
+    <small id="quizCount"></small>
+    <div class="meter"><div id="quizProgress"></div></div>
+    <div class="quiz"><h3 id="question"></h3><p id="answer" hidden></p></div>
+    <div class="buttons">
+      <button id="prev" data-i18n="quiz.prev">Назад</button>
+      <button id="reveal" data-i18n="quiz.reveal">Показать ответ</button>
+      <button id="next" data-i18n="quiz.next">Далее</button>
+      <button id="shuffle" data-i18n="quiz.shuffle">Перемешать</button>
+    </div>
+  </section>
+
+  <footer>
+    <h3 data-i18n="footer.title">Sources & limitations</h3>
+    <p>
+      <a href="https://safetyfirst.airbus.com/control-your-speed-in-cruise/">Airbus Safety First — Control Your Speed in Cruise</a><br>
+      <a href="https://safetyfirst.airbus.com/inappropriate-v-s-target-during-autoflight-mode-reversion/">Airbus Safety First — Inappropriate V/S Target during Autoflight Mode Reversion</a><br>
+      <a href="https://safetyfirst.airbus.com/further-preventing-loss-of-control-in-flight/">Airbus Safety First — Further Preventing Loss of Control In-flight</a><br>
+      <a href="https://www.faa.gov/lessons_learned/transport_airplane/accidents/VT-EPN">FAA — A320 Flight Control design</a>
+    </p>
+    <small data-i18n="footer.note">Для работы самого пособия интернет не нужен; внешние ссылки требуют подключения. Учебный материал не заменяет актуальные FCOM/FCTM/QRH, SOP и тренажёрную подготовку.</small>
+  </footer>
+</main>
+
+<script>
+const i18n = {
+  ru: {
+    title:'Flight Envelope Protections & Autoflight',
+    subtitle:'Интерактивный конспект для подготовки к техническому интервью.',
+    disclaimer:'Учебное веб‑приложение. Модели иллюстрируют логику работы систем и не заменяют FCOM/FCTM/QRH/SOP. Числа приведены для распространённых стандартов семейства A320 и могут отличаться по effectivity.',
+    language:'Язык', installBtn:'Установка на экран',
+    installHelpHtml:'На iPhone: открой сайт в Safari → Поделиться → На экран «Домой» → Открывать как веб‑приложение → Добавить. Для офлайн‑доступа сначала открой установленное приложение с интернетом и дождись статуса «Офлайн готов».',
+    'nav.bank':'Bank','nav.pitch':'Pitch / Load','nav.aoa':'AOA','nav.floor':'Alpha Floor','nav.over':'Overspeed','nav.fd':'FD / AP','nav.modes':'Mode Reversions','nav.laws':'Laws','nav.quick':'Quick numbers','nav.quiz':'Quiz',
+    'common.reset':'Сброс',
+    'bank.title':'Bank Angle Protection & Spiral Stability','bank.mode':'Режим защиты','bank.normal':'Normal Law — 67°','bank.alpha':'High AOA Protection — 45°','bank.high':'High Speed Protection — 40°','bank.request':'Запрашиваемый крен','bank.release':'Отпустить sidestick','bank.ref1':'Max roll rate','bank.ref2':'Bank hold / возврат','bank.ref3':'Max bank, Normal Law','bank.ref4':'Limit in α PROT / HSP','bank.note':'До 33° самолёт удерживает заданный крен. Выше 33° без удержания sidestick проявляется positive spiral static stability: возврат к 33°, а при HSP — к 0°.',
+    'pitch.title':'Pitch Attitude & Load Factor Limitation','pitch.config':'Конфигурация','pitch.low':'Условие малой скорости','pitch.reqPitch':'Запрашиваемый тангаж','pitch.reqG':'Команда перегрузки','pitch.tblConf':'Configuration','pitch.tblPitch':'Pitch limits','pitch.tblG':'Load factor',
+    'aoa.title':'High AOA Protection + Speed Scale','aoa.stage':'Исходное состояние','aoa.stage1':'Ниже α PROT','aoa.stage2':'Alpha Prot active','aoa.stick':'Продольный sidestick','aoa.slider':'Условный уровень AOA','aoa.legend1':'Текущая условная скорость','aoa.legend2':'Пороговые маркеры','aoa.speedRead':'Скорость на шкале','aoa.apoff':'AP disconnect near α PROT + 1° on classic standard','aoa.bank':'Bank limit during α PROT','aoa.sbk':'Speedbrakes retract','aoa.note':'На этой модели ползунок скорости «скользит» по шкале при увеличении AOA, чтобы наглядно показать приближение к VLS, α PROT, α MAX и stall. Это учебная визуализация, а не реальный алгоритм FAC/ELAC.',
+    'floor.title':'Alpha Floor → TOGA LK','floor.exitNote':'<strong>Выход из TOGA LK:</strong> после стабилизации ситуации кратко нажать instinctive disconnect, затем вручную установить нужную тягу; при необходимости затем заново включить A/THR по FCOM.','floor.btn1':'Alpha Floor active','floor.btn2':'Условия больше не выполнены','floor.btn3':'Instinctive Disconnect','floor.btn4':'A/THR ON (условно)','floor.chk1':'On ground','floor.chk2':'Alternate / Direct Law','floor.chk3':'Critical computer failure combination','floor.chk4':'OEI with slats/flaps out (classic std)','floor.chk5':'I/D held >15 s','floor.chk6':'Above M 0.60 (effectivity-dependent)','floor.chk7':'A/THR initially OFF','floor.tbl1':'Condition','floor.tbl2':'Typical logic','floor.row1a':'Availability window','floor.row1b':'Typically available after lift-off; inhibited below 100 ft RA on landing.','floor.row2a':'A/THR initially OFF','floor.row2b':'Alpha Floor may still command TOGA if function is available.','floor.row3a':'I/D held more than 15 s','floor.row3b':'A/THR and Alpha Floor lost for the remainder of the flight on classic standard.','floor.row4a':'A.FLOOR vs TOGA LK','floor.row4b':'A.FLOOR = condition active; TOGA LK = condition gone, TOGA remains latched.',
+    'over.title':'Overspeed + Speed Scale','over.slider1':'Условная IAS','over.slider2':'Условный Mach','over.tapeNote':'Шкала IAS сделана для наглядности: видно последовательность VMO → overspeed warning → HSP marker → AP disconnect. Mach дан отдельным числом справа.','over.ref1':'Overspeed warning','over.ref2':'HSP marker (common std)','over.ref3':'AP disconnect (common training value)','over.note':'HSP не является жёстким ограничителем в точке VMO/MMO. Она создаёт nose‑up demand, уменьшает nose‑down authority, ограничивает THS и снижает bank limit до 40° на распространённом стандарте.',
+    'fd.title':'FD / AP Attitude Gates','fd.slider1':'Pitch attitude','fd.slider2':'Bank angle','fd.tbl1':'Parameter','fd.tbl2':'FD removed / AP disconnect','fd.tbl3':'FD return',
+    'modes.title':'Mode Reversions','modes.intro':'Mode reversion — автоматическая смена режима, когда прежний mode больше не может безопасно выполняться. Следи за FMA, triple click, flashing FD и белой рамкой нового режима.','modes.r1':'Typical boxing / attention cue','modes.r2':'Preselected V/S memory issue discussed by Airbus','modes.r3':'ALT* change trigger on common standard','modes.r4':'A/THR mode after many vertical reversions','modes.choose':'Выбери сценарий','modes.preset':'Use preselected V/S within 45 s memory window','modes.trigger':'Trigger reversion','modes.sc1':'OP CLB + incompatible altitude selection','modes.sc2':'OP DES + incompatible altitude selection','modes.sc3':'CLB + NAV lost','modes.sc4':'DES + NAV lost','modes.sc5':'ALT* + FCU altitude change >250 ft','modes.sc6':'G/S guidance lost','modes.sc7':'AP OFF, FD only, climb overspeed','modes.sc8':'AP OFF, FD only, descent low speed','modes.sc9':'V/S too high near VLS','modes.sc10':'V/S too high near VMAX','modes.tbl1':'Typical trigger','modes.tbl2':'Typical reversion','modes.t1a':'Open climb or descent no longer compatible with selected altitude','modes.t1b':'A/THR → SPEED, vertical mode → V/S or FPA','modes.t2a':'Managed CLB loses NAV','modes.t2b':'CLB → OP CLB, NAV → HDG/TRK','modes.t3a':'Managed DES loses NAV','modes.t3b':'DES → V/S or FPA, NAV → HDG/TRK','modes.t4a':'AP OFF, FD only, speed outside limits','modes.t4b':'FD may disappear, A/THR → SPEED if available','modes.t5a':'Excessive V/S or FPA near VLS / VMAX','modes.t5b':'Guidance limits actual V/S; selected mode may stay active',
+    'laws.title':'Flight Control Laws','laws.choose':'Выбери закон управления','laws.tbl1':'Function','laws.tbl2':'Typical availability','laws.more1':'Abnormal Attitude Law','laws.more1b':'Типичные пороги классического стандарта: pitch up >50°, pitch down <−30°, bank >125°, excessive AOA / high speed. После recovery Normal Law автоматически не восстанавливается.','laws.more2':'Flare Mode','laws.more2b':'На распространённом стандарте у flare law: на 50 ft THS freezes; примерно с 30 ft система вводит постепенный nose‑down demand к опорному значению около −2° за 8 s.',
+    'quick.title':'Key Numbers in One Table','quick.tbl1':'Item','quick.tbl2':'Remember','quick.q1a':'Load factor clean / extended','quick.q2a':'Pitch limits','quick.q3a':'Roll rate / bank hold / max','quick.q4a':'Bank in α PROT / HSP','quick.q5a':'FD removed / return pitch up','quick.q6a':'FD removed / return pitch down','quick.q7a':'FD removed / return bank','quick.q8a':'VMO / MMO','quick.q9a':'Overspeed warning / HSP / AP OFF','quick.q10a':'A‑LOCK logic','quick.q11a':'Automatic flap retraction','quick.q12a':'Alpha Floor notable numbers',
+    'quiz.title':'Flashcards','quiz.prev':'Назад','quiz.reveal':'Показать ответ','quiz.next':'Далее','quiz.shuffle':'Перемешать',
+    'footer.title':'Источники и ограничения','footer.note':'Для работы самого пособия интернет не нужен; внешние ссылки требуют подключения. Учебный материал не заменяет актуальные FCOM/FCTM/QRH, SOP и тренажёрную подготовку.',
+    offlineReady:'✓ Офлайн готов · v1.3', offlineFail:'Офлайн-кэш недоступен · открой сайт по HTTPS', offlineLocal:'Локальный файл · для установки открой сайт по HTTPS',
+    bankStatus:(a,max,limited)=>`Крен: ${a}° · limit ±${max}°${limited?' · ограничение активно':''}`,
+    pitchStatus:(p,g)=>`Pitch ${p}° · Load factor ${g.toFixed(1)} g`,
+    aoaStatusNormal:(aoa,sp)=>`Ниже α PROT · sidestick = load factor demand · условная скорость ${sp} kt · AOA ${aoa}`,
+    aoaStatusActive:(stick,zone,sp)=>`Alpha Prot active · sidestick = AOA demand · ${zone} · условная скорость ${sp} kt · sidestick ${stick}% aft`,
+    aoaZone1:'нейтральный sidestick даёт α PROT', aoaZone2:'между α PROT и α MAX', aoaZone3:'полный aft ≈ α MAX',
+    floorState0:'Обычный режим A/THR / FMA.', floorState1:'A.FLOOR active: система командует TOGA независимо от положения thrust levers, если функция доступна.', floorState2:'TOGA LK: условия Alpha Floor исчезли, но TOGA остаётся зафиксированной.', floorState3:'A/THR OFF: тяга определяется положением thrust levers.',
+    afAvail:'Alpha Floor AVAILABLE при прочих исправных условиях', afAvailOff:'Alpha Floor AVAILABLE при прочих исправных условиях · даже при A/THR OFF', afInop:'Alpha Floor INHIBITED / INOP в выбранной учебной ситуации',
+    overNormal:(ias,m)=>`В пределах обычной области · IAS ${ias} kt · M ${m}`, overVmo:(ias,m)=>`Выше VMO/MMO, но до overspeed warning · IAS ${ias} kt · M ${m}`, overWarn:(ias,m)=>`Overspeed warning region · IAS ${ias} kt · M ${m}`, overHsp:(ias,m)=>`HSP logic area · nose-up demand / reduced nose-down authority · IAS ${ias} kt · M ${m}`, overAp:(ias,m)=>`Typical AP disconnect region · IAS ${ias} kt · M ${m}`,
+    fdStatus:(ap,fd)=>`${ap?'AP ON':'AP OFF'} · ${fd?'FD bars visible':'FD bars hidden'}${fd?'':' · recovery gates: pitch −10…+22°, |bank| <40°'}`,
+    lawsYes:'Available', lawsNo:'No',
+    mrDefault:'Нажми Trigger reversion, чтобы увидеть изменение FMA.', mrLimited:'Режим остаётся тем же, но фактический vertical speed ограничивается защитой по скорости.', mrReverted:'Mode reversion triggered. Обрати внимание на белую рамку нового режима и переход A/THR в SPEED, где это типично.',
+    quizCounter:(i,n)=>`${i} / ${n}`
+  },
+  en: {
+    title:'Flight Envelope Protections & Autoflight',
+    subtitle:'Interactive study guide for technical interview preparation.',
+    disclaimer:'Training web app. The models illustrate system logic and do not replace FCOM/FCTM/QRH/SOP. Numbers are shown for common A320-family standards and may differ by effectivity.',
+    language:'Language', installBtn:'Install to home screen',
+    installHelpHtml:'On iPhone: open the site in Safari → Share → Add to Home Screen → Open as Web App → Add. For offline use, first open the installed app with internet access and wait for the “Offline ready” status.',
+    'nav.bank':'Bank','nav.pitch':'Pitch / Load','nav.aoa':'AOA','nav.floor':'Alpha Floor','nav.over':'Overspeed','nav.fd':'FD / AP','nav.modes':'Mode Reversions','nav.laws':'Laws','nav.quick':'Quick numbers','nav.quiz':'Quiz',
+    'common.reset':'Reset',
+    'bank.title':'Bank Angle Protection & Spiral Stability','bank.mode':'Protection mode','bank.normal':'Normal Law — 67°','bank.alpha':'High AOA Protection — 45°','bank.high':'High Speed Protection — 40°','bank.request':'Commanded bank','bank.release':'Release sidestick','bank.ref1':'Max roll rate','bank.ref2':'Bank hold / return','bank.ref3':'Max bank, Normal Law','bank.ref4':'Limit in α PROT / HSP','bank.note':'Up to 33° the aircraft holds the selected bank. Above 33°, without sustained sidestick input, positive spiral static stability appears: return to 33°, or to 0° during HSP.',
+    'pitch.title':'Pitch Attitude & Load Factor Limitation','pitch.config':'Configuration','pitch.low':'Low-speed condition','pitch.reqPitch':'Commanded pitch','pitch.reqG':'Load factor demand','pitch.tblConf':'Configuration','pitch.tblPitch':'Pitch limits','pitch.tblG':'Load factor',
+    'aoa.title':'High AOA Protection + Speed Scale','aoa.stage':'Initial state','aoa.stage1':'Below α PROT','aoa.stage2':'Alpha Prot active','aoa.stick':'Longitudinal sidestick','aoa.slider':'AOA level (training model)','aoa.legend1':'Current training speed','aoa.legend2':'Threshold markers','aoa.speedRead':'Speed on the scale','aoa.apoff':'AP disconnect near α PROT + 1° on classic standard','aoa.bank':'Bank limit during α PROT','aoa.sbk':'Speedbrakes retract','aoa.note':'In this model the speed pointer “slides” along the scale as AOA increases, so you can visually see the approach to VLS, α PROT, α MAX and stall. This is a training visualization, not the actual FAC/ELAC algorithm.',
+    'floor.title':'Alpha Floor → TOGA LK','floor.exitNote':'<strong>TOGA LK recovery:</strong> once the situation is stabilized, briefly press instinctive disconnect, then manually set the required thrust; re-engage A/THR later if needed according to FCOM.','floor.btn1':'Alpha Floor active','floor.btn2':'Conditions no longer met','floor.btn3':'Instinctive Disconnect','floor.btn4':'A/THR ON (training)','floor.chk1':'On ground','floor.chk2':'Alternate / Direct Law','floor.chk3':'Critical computer failure combination','floor.chk4':'OEI with slats/flaps out (classic std)','floor.chk5':'I/D held >15 s','floor.chk6':'Above M 0.60 (effectivity-dependent)','floor.chk7':'A/THR initially OFF','floor.tbl1':'Condition','floor.tbl2':'Typical logic','floor.row1a':'Availability window','floor.row1b':'Typically available after lift-off; inhibited below 100 ft RA on landing.','floor.row2a':'A/THR initially OFF','floor.row2b':'Alpha Floor may still command TOGA if the function is available.','floor.row3a':'I/D held more than 15 s','floor.row3b':'A/THR and Alpha Floor are lost for the remainder of the flight on the classic standard.','floor.row4a':'A.FLOOR vs TOGA LK','floor.row4b':'A.FLOOR = condition active; TOGA LK = condition gone, but TOGA remains latched.',
+    'over.title':'Overspeed + Speed Scale','over.slider1':'Training IAS','over.slider2':'Training Mach','over.tapeNote':'The IAS scale is intentionally simplified so you can see the sequence VMO → overspeed warning → HSP marker → AP disconnect. Mach is shown separately on the right.','over.ref1':'Overspeed warning','over.ref2':'HSP marker (common std)','over.ref3':'AP disconnect (common training value)','over.note':'HSP is not a hard limiter exactly at VMO/MMO. It creates nose-up demand, reduces nose-down authority, limits THS and reduces bank limit to 40° on a common standard.',
+    'fd.title':'FD / AP Attitude Gates','fd.slider1':'Pitch attitude','fd.slider2':'Bank angle','fd.tbl1':'Parameter','fd.tbl2':'FD removed / AP disconnect','fd.tbl3':'FD return',
+    'modes.title':'Mode Reversions','modes.intro':'A mode reversion is an automatic mode change when the previous mode can no longer be safely maintained. Monitor the FMA, triple click, flashing FD and the white box around the new mode.','modes.r1':'Typical boxing / attention cue','modes.r2':'Preselected V/S memory issue discussed by Airbus','modes.r3':'ALT* change trigger on a common standard','modes.r4':'A/THR mode after many vertical reversions','modes.choose':'Choose a scenario','modes.preset':'Use preselected V/S within the 45 s memory window','modes.trigger':'Trigger reversion','modes.sc1':'OP CLB + incompatible altitude selection','modes.sc2':'OP DES + incompatible altitude selection','modes.sc3':'CLB + NAV lost','modes.sc4':'DES + NAV lost','modes.sc5':'ALT* + FCU altitude change >250 ft','modes.sc6':'G/S guidance lost','modes.sc7':'AP OFF, FD only, climb overspeed','modes.sc8':'AP OFF, FD only, descent low speed','modes.sc9':'V/S too high near VLS','modes.sc10':'V/S too high near VMAX','modes.tbl1':'Typical trigger','modes.tbl2':'Typical reversion','modes.t1a':'Open climb or descent no longer compatible with the selected altitude','modes.t1b':'A/THR → SPEED, vertical mode → V/S or FPA','modes.t2a':'Managed CLB loses NAV','modes.t2b':'CLB → OP CLB, NAV → HDG/TRK','modes.t3a':'Managed DES loses NAV','modes.t3b':'DES → V/S or FPA, NAV → HDG/TRK','modes.t4a':'AP OFF, FD only, speed outside limits','modes.t4b':'FD may disappear, A/THR → SPEED if available','modes.t5a':'Excessive V/S or FPA near VLS / VMAX','modes.t5b':'Guidance limits actual V/S; the selected mode may stay active',
+    'laws.title':'Flight Control Laws','laws.choose':'Select a control law','laws.tbl1':'Function','laws.tbl2':'Typical availability','laws.more1':'Abnormal Attitude Law','laws.more1b':'Typical classic-standard thresholds: pitch up >50°, pitch down <−30°, bank >125°, excessive AOA / high speed. After recovery, Normal Law does not automatically come back.','laws.more2':'Flare Mode','laws.more2b':'On a common standard, flare law freezes THS at 50 ft; from about 30 ft it introduces a gradual nose-down demand toward a reference around −2° over 8 s.',
+    'quick.title':'Key Numbers in One Table','quick.tbl1':'Item','quick.tbl2':'Remember','quick.q1a':'Load factor clean / extended','quick.q2a':'Pitch limits','quick.q3a':'Roll rate / bank hold / max','quick.q4a':'Bank in α PROT / HSP','quick.q5a':'FD removed / return pitch up','quick.q6a':'FD removed / return pitch down','quick.q7a':'FD removed / return bank','quick.q8a':'VMO / MMO','quick.q9a':'Overspeed warning / HSP / AP OFF','quick.q10a':'A‑LOCK logic','quick.q11a':'Automatic flap retraction','quick.q12a':'Alpha Floor notable numbers',
+    'quiz.title':'Flashcards','quiz.prev':'Back','quiz.reveal':'Show answer','quiz.next':'Next','quiz.shuffle':'Shuffle',
+    'footer.title':'Sources & limitations','footer.note':'The study guide itself works offline; external links require connectivity. This training material does not replace the current FCOM/FCTM/QRH, SOPs or simulator training.',
+    offlineReady:'✓ Offline ready · v1.3', offlineFail:'Offline cache unavailable · open the site via HTTPS', offlineLocal:'Local file · open the site via HTTPS for installation',
+    bankStatus:(a,max,limited)=>`Bank: ${a}° · limit ±${max}°${limited?' · protection active':''}`,
+    pitchStatus:(p,g)=>`Pitch ${p}° · Load factor ${g.toFixed(1)} g`,
+    aoaStatusNormal:(aoa,sp)=>`Below α PROT · sidestick = load factor demand · training speed ${sp} kt · AOA ${aoa}`,
+    aoaStatusActive:(stick,zone,sp)=>`Alpha Prot active · sidestick = AOA demand · ${zone} · training speed ${sp} kt · sidestick ${stick}% aft`,
+    aoaZone1:'neutral sidestick commands α PROT', aoaZone2:'between α PROT and α MAX', aoaZone3:'full aft ≈ α MAX',
+    floorState0:'Normal A/THR / FMA condition.', floorState1:'A.FLOOR active: the system commands TOGA regardless of thrust lever position, if the function is available.', floorState2:'TOGA LK: the Alpha Floor condition is gone, but TOGA remains latched.', floorState3:'A/THR OFF: thrust is now set by the thrust levers.',
+    afAvail:'Alpha Floor AVAILABLE if the remaining required conditions are met', afAvailOff:'Alpha Floor AVAILABLE if the remaining required conditions are met · even with A/THR initially OFF', afInop:'Alpha Floor INHIBITED / INOP in the selected training situation',
+    overNormal:(ias,m)=>`Within the normal range · IAS ${ias} kt · M ${m}`, overVmo:(ias,m)=>`Above VMO/MMO but below overspeed warning · IAS ${ias} kt · M ${m}`, overWarn:(ias,m)=>`Overspeed warning region · IAS ${ias} kt · M ${m}`, overHsp:(ias,m)=>`HSP logic area · nose-up demand / reduced nose-down authority · IAS ${ias} kt · M ${m}`, overAp:(ias,m)=>`Typical AP disconnect region · IAS ${ias} kt · M ${m}`,
+    fdStatus:(ap,fd)=>`${ap?'AP ON':'AP OFF'} · ${fd?'FD bars visible':'FD bars hidden'}${fd?'':' · recovery gates: pitch −10…+22°, |bank| <40°'}`,
+    lawsYes:'Available', lawsNo:'No',
+    mrDefault:'Press Trigger reversion to see the FMA change.', mrLimited:'The mode remains the same, but the actual vertical speed is limited by speed protection.', mrReverted:'Mode reversion triggered. Note the white box around the new mode and the change to A/THR SPEED where typical.',
+    quizCounter:(i,n)=>`${i} / ${n}`
+  }
+};
+let lang = localStorage.getItem('a320_lang') || 'ru';
+const t = key => i18n[lang][key] ?? i18n.ru[key] ?? key;
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.dataset.i18n;
+    const val=t(key);
+    if(key.endsWith('Html') || key==='floor.exitNote') el.innerHTML=val; else el.textContent=val;
+  });
+  document.getElementById('langRu').classList.toggle('active',lang==='ru');
+  document.getElementById('langEn').classList.toggle('active',lang==='en');
+  document.getElementById('reveal').textContent=document.getElementById('answer').hidden?t('quiz.reveal'):(lang==='ru'?'Скрыть ответ':'Hide answer');
+  updateAll();
+}
+</script>
+
 <script>
 const $=id=>document.getElementById(id), clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
-function bank(){const mode=$('bankMode').value, max=({normal:67,alpha:45,high:40})[mode], req=+$('bankRange').value, a=clamp(req,-max,max);$('bankRequest').textContent=req+'°';$('bankSvg').textContent=a+'°';$('horizon').setAttribute('transform',`rotate(${-a} 160 146)`);$('bankStatus').textContent=`Крен: ${a}° · limit ±${max}°`+(a!==req?' · ограничение активно':'');} $('bankRange').oninput=bank;$('bankMode').onchange=bank;$('release').onclick=()=>{const m=$('bankMode').value;$('bankRange').value=m==='high'?0:clamp(+$('bankRange').value,-33,33);bank()};$('bankReset').onclick=()=>{$('bankRange').value=55;$('bankMode').value='normal';bank()};bank();
-function pitch(){const c=$('config').value, low=$('lowSpeed').checked, max=(c==='full'?25:30)-(low?5:0), p=+$('pitchRange').value,g=+$('gRange').value,pAct=clamp(p,-15,max),gAct=clamp(g,c==='clean'?-1:0,c==='clean'?2.5:2);$('pitchRequest').textContent=p+'°';$('gRequest').textContent=g.toFixed(1)+' g';$('planePitch').setAttribute('transform',`rotate(${-pAct} 160 85)`);$('pitchSvg').textContent=pAct+'°';$('pitchStatus').textContent=`Pitch ${pAct}° · Load factor ${gAct.toFixed(1)} g`; } ['config','lowSpeed','pitchRange','gRange'].forEach(id=>$(id).oninput=pitch);pitch();
-function alpha(){const s=+$('alphaStick').value, active=$('aoaStage').value==='active';$('alphaInput').textContent=s+'% aft';$('aoaStatus').textContent=active?(s===0?'AOA demand = α PROT':s===100?'AOA demand = α MAX':'AOA demand: между α PROT и α MAX'):'Load Factor Demand · AOA protection не активна';$('aoaDot').setAttribute('cx',active?155+67*s/100:110);$('aoaDot').setAttribute('cy',active?76-40*s/100:102);} $('aoaStage').onchange=alpha;$('alphaStick').oninput=alpha;alpha();
-let floor=0;function updateFloor(){ $('fma').textContent=['SPEED','A.FLOOR','TOGA LK','MAN THR'][floor];$('floorStatus').textContent=['Условный исходный режим A/THR.','Команда TOGA независимо от положения thrust levers (при доступности функции).','Условия Alpha Floor исчезли; TOGA остаётся зафиксированной.','A/THR OFF · тяга теперь определяется thrust levers; проверь режим и индикацию.'][floor];$('floorOff').disabled=floor!==1;$('floorID').disabled=floor!==2;$('floorRearm').disabled=floor!==3;} $('floorOn').onclick=()=>{floor=1;updateFloor()};$('floorOff').onclick=()=>{if(floor===1)floor=2;updateFloor()};$('floorID').onclick=()=>{if(floor===2){floor=3;updateFloor()}};$('floorRearm').onclick=()=>{if(floor===3){floor=0;updateFloor()}};$('floorReset').onclick=()=>{floor=0;updateFloor()};updateFloor();
-$('hspActive').onchange=()=>{$('hspStatus').textContent=$('hspActive').checked?'HSP active · nose-up demand · AP disconnect · bank limit 40°':'HSP inactive'};$('hspLink').onclick=()=>{$('bankMode').value=$('hspActive').checked?'high':'normal';bank()};
-const rows=[['Load Factor Limitation',1,1,1,0],['Pitch Attitude Protection',1,0,0,0],['Bank Angle Protection',1,0,0,0],['High AOA Protection',1,0,0,0],['High Speed Protection',1,0,0,0],['Alpha Floor (при прочих условиях)',1,0,0,0],['Low / High Speed Stability',0,1,0,0],['Autotrim в Flight Mode',1,1,1,0]];function law(){let i=+$('law').value+1;$('lawTable').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[i]?'yes':'no'}">${r[i]?'Доступна':'Нет'}</td></tr>`).join('');}$('law').onchange=law;law();
-const qs=[['Пять основных Flight Envelope Protections?','Load Factor, Pitch Attitude, Bank Angle, High AOA, High Speed.'],['Load factor limits: clean?','+2.5 / −1 g.'],['Load factor limits: slats/flaps extended?','+2 / 0 g.'],['Типичные pitch limits?','+30° / −15°; FULL +25° / −15°. Верхний предел снижается на малой скорости.'],['Maximum roll rate в Normal Law?','15°/s.'],['Maximum bank angle?','67°.'],['При каком крене отпущенный sidestick сохраняет крен?','До 33° (в нормальной области).'],['Что происходит при отпускании sidestick при 55°?','Возврат к 33° в Normal Law без активных других защит.'],['Bank limit при High AOA Protection?','45°.'],['Bank limit при HSP?','40° на распространённом стандарте.'],['К какому крену возвращает HSP?','0°.'],['Что задаёт sidestick после α PROT?','AOA demand.'],['Нейтральный sidestick при Alpha Prot?','α PROT.'],['Полный aft sidestick при Alpha Prot?','α MAX.'],['Alpha Floor — это EFCS или A/THR?','A/THR: команда TOGA.'],['Что означает TOGA LK?','Условия Alpha Floor исчезли, но TOGA остаётся зафиксированной.'],['Чем Low Energy Warning отличается от Alpha Floor?','Предупреждает экипаж, но сама не увеличивает тягу.'],['Почему VMO/MMO не равно порогу HSP?','VMO/MMO — эксплуатационная граница; защита имеет отдельную логику активации.'],['Какая классическая защита сохраняется в Alternate Law?','Load Factor Limitation; на модернизированных стандартах возможны дополнительные функции.'],['Чем Stability отличается от Protection?','Команду Stability пилот может преодолеть.'],["Когда FD скрываются по pitch?","При pitch > +25° или < −13°; AP также отключается при применимых условиях."],["Когда возвращаются FD по pitch?","При возвращении в диапазон −10°…+22°, если остальное guidance доступно."],["FD bank disappearance / return?","|bank| >45° / |bank| <40°."],["AP включается автоматически после восстановления attitude?","Нет; FD могут вернуться, AP требует повторного engagement."],["Alpha Floor при исправной, но выключенной A/THR?","Может активироваться самостоятельно, если остальные условия выполнены."],["Как прекратить TOGA LK?","После восстановления безопасного состояния отключить A/THR кратким нажатием instinctive disconnect; управлять тягой, восстановить A/THR при необходимости по FCOM."],["I/D удерживали более 15 s — последствия?","A/THR и Alpha Floor потеряны на остаток полёта (классический стандарт)."],["Alpha Floor с OEI?","При выпущенных slats/flaps на классическом стандарте теряется; effectivity."],["Назови комбинации отказов Alpha Floor.","Пример классического FCOM: SFCC1+FAC2 или SFCC2+FAC1, оба канала FCU, 1 EIU, оба FMGC; A/THR INOP, Alternate/Direct также исключают функцию."],["A.FLOOR и TOGA LK — отличие?","A.FLOOR: условие активно и TOGA commanded; TOGA LK: условие ушло, TOGA удерживается."],["Overspeed warning?","VMO+4 kt / MMO+0.006; 354 kt / M0.826 при 350/0.82."],["Типовой AP disconnect overspeed?","VMO+15 kt / MMO+0.04; не путать с HSP marker."],["Типовой HSP marker?","VMO+6 kt / MMO+0.01 на указанном стандарте."],["Alpha lock activation / release?","При выборе 0: >8.5° OR <148 kt; release <7.6° AND >154 kt (конкретный классический стандарт)."],["Automatic flap retraction?","210 kt: 1+F → 1, slats остаются (типовой стандарт)."],["Low Energy Warning inhibition?","TOGA, вне 100–2000 ft RA, Alpha Floor/GPWS, Alternate/Direct, оба RA failed; CONF 2/3/FULL."],["OP CLB и FCU altitude ниже текущей?","V/S/FPA reversion, A/THR SPEED."],["OP DES и FCU altitude выше текущей?","V/S/FPA reversion, A/THR SPEED."],["CLB + NAV, потеря NAV?","OP CLB + HDG/TRK."],["DES + NAV, потеря NAV?","V/S/FPA + HDG/TRK на типовом стандарте."],["ALT*: какое изменение FCU altitude вызывает reversion?","Более 250 ft, по классическому FCOM."],["Признаки reversion в V/S/FPA?","Triple click, FD flashing, белая рамка нового режима; типично 10 s."],["Что опасного в 45-секундном preselection V/S?","На затронутом стандарте reversion может использовать сохранённую цель V/S, а не текущую траекторию."],["AP OFF, FD only, climb, VMAX+4?","FD disengage и A/THR SPEED при применимых условиях."],["AP OFF, FD only, descent, VLS−2?","FD disengage и A/THR SPEED при применимых условиях; speedbrakes меняют порог."],["Excessive V/S/FPA при достижении VLS/VMAX?","Guidance ограничивает вертикальную цель; V/S/FPA остаётся активным."],["Abnormal Attitude: pitch и bank thresholds?","+50° / −30° и bank >125° (классический стандарт)."],["Что происходит после Abnormal Attitude recovery?","Pitch alternate с autotrim, roll direct; Normal Law не восстанавливается автоматически."],["Flare Mode: ключевые цифры?","На классическом стандарте 50 ft THS frozen; с 30 ft опорный тангаж изменяется к −2° за 8 s."],["Alpha Floor и THR LK — одно и то же?","Нет. TOGA LK удерживает TOGA после α FLOOR; THR LK удерживает ранее достигнутую тягу после определённого отключения A/THR."]];let qi=0,order=qs.map((_,i)=>i);function quiz(){const q=qs[order[qi]];$('question').textContent=q[0];$('answer').textContent=q[1];$('answer').hidden=true;$('reveal').textContent='Показать ответ';$('quizCount').textContent=`${qi+1} / ${qs.length}`;$('quizProgress').style.width=((qi+1)/qs.length*100)+'%';$('prev').disabled=qi===0;}$('prev').onclick=()=>{qi=Math.max(0,qi-1);quiz()};$('next').onclick=()=>{qi=(qi+1)%qs.length;quiz()};$('reveal').onclick=()=>{$('answer').hidden=!$('answer').hidden;$('reveal').textContent=$('answer').hidden?'Показать ответ':'Скрыть ответ'};$('shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}qi=0;quiz()};quiz();
-</script><script>
-(function(){const status=document.getElementById('offlineStatus'),help=document.getElementById('installHelp'),instructions=document.getElementById('installInstructions');help.onclick=()=>{instructions.hidden=!instructions.hidden;help.setAttribute('aria-expanded',String(!instructions.hidden));};
-const ready=()=>{status.textContent='✓ Офлайн готов · v1.2';};
-if('serviceWorker' in navigator && window.isSecureContext){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(ready).catch(()=>{status.textContent='Офлайн-кэш недоступен · открой сайт по HTTPS';});}else{status.textContent='Локальный файл · для установки открой сайт по HTTPS';}
-if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){help.hidden=true;}
-})();
-</script><script>
-(function(){
- const ids=['afGround','afAlt','afFail','afOEI','afHeld','afMach'];
- function availability(){const unavailable=ids.some(id=>document.getElementById(id).checked);const out=document.getElementById('afAvail');out.textContent=unavailable?'Alpha Floor INHIBITED / INOP в выбранной учебной ситуации':'Alpha Floor AVAILABLE при прочих исправных условиях'+(document.getElementById('afOff').checked?' · даже при A/THR OFF':'');document.getElementById('floorOn').disabled=unavailable;out.classList.toggle('warn',unavailable)}
- [...ids,'afOff'].forEach(id=>document.getElementById(id).addEventListener('change',availability));availability();
- let fdHidden=false,ap=true;
- const p=document.getElementById('fdPitch'),b=document.getElementById('fdBank');
- function updateFD(){const pitch=+p.value,bank=+b.value;if(pitch>25||pitch< -13||Math.abs(bank)>45){fdHidden=true;ap=false}else if(pitch<=22&&pitch>=-10&&Math.abs(bank)<40){fdHidden=false}
- document.getElementById('fdPitchVal').textContent=pitch+'°';document.getElementById('fdBankVal').textContent=bank+'°';document.getElementById('fdSky').setAttribute('transform','rotate('+(-bank)+' 140 110) translate(0 '+(pitch*2)+')');document.getElementById('fdBars').setAttribute('visibility',fdHidden?'hidden':'visible');document.getElementById('fdStatus').textContent=(ap?'AP ON':'AP OFF')+' · '+(fdHidden?'FD bars hidden':'FD bars visible')+(fdHidden?' · recovery: −10…+22° pitch, |bank| <40°':'');}
- p.oninput=updateFD;b.oninput=updateFD;document.getElementById('fdReset').onclick=()=>{p.value=0;b.value=0;fdHidden=false;ap=true;updateFD()};updateFD();
- const scenarios=[
- {before:['THR CLB','OP CLB','NAV'],after:['SPEED','V/S +1500','NAV'],vs:1,changed:[0,1],desc:'FCU altitude incompatible with climb → V/S; текущий climb сохраняется, если нет применимого preset.'},
- {before:['THR IDLE','OP DES','NAV'],after:['SPEED','V/S −1000','NAV'],vs:1,changed:[0,1],desc:'FCU altitude incompatible with descent → V/S.'},
- {before:['THR CLB','CLB','NAV'],after:['THR CLB','OP CLB','HDG'],changed:[1,2],desc:'Managed climb потерял NAV → open climb и lateral selected mode.'},
- {before:['THR IDLE','DES','NAV'],after:['SPEED','V/S −1000','HDG'],vs:1,changed:[0,1,2],desc:'Managed descent потерял NAV → V/S и HDG.'},
- {before:['SPEED','ALT*','NAV'],after:['SPEED','V/S +1500','NAV'],vs:1,changed:[1],desc:'Изменение altitude target >250 ft при ALT* (пример классической логики).'},
- {before:['SPEED','G/S','LOC'],after:['SPEED','V/S −1000','LOC'],vs:1,changed:[1],desc:'Потеря только vertical guidance; LOC для примера остаётся valid.'},
- {before:['THR CLB','OP CLB','NAV'],after:['SPEED','—','—'],changed:[0,1,2],desc:'AP OFF, FD disengage; тяга уменьшается, чтобы восстановить скорость.'},
- {before:['THR IDLE','OP DES','NAV'],after:['SPEED','—','—'],changed:[0,1,2],desc:'AP OFF, FD disengage; тяга увеличивается, чтобы восстановить скорость.'},
- {before:['SPEED','V/S +3000','NAV'],after:['SPEED','V/S +3000','NAV'],limit:true,changed:[1],desc:'VLS: ограничивается фактическая vertical rate. Цель V/S и сам mode остаются выбранными.'},
- {before:['SPEED','V/S −4000','NAV'],after:['SPEED','V/S −4000','NAV'],limit:true,changed:[1],desc:'VMAX: уменьшается descent rate; V/S mode остаётся активным.'}
+$('langRu').onclick=()=>{lang='ru';localStorage.setItem('a320_lang',lang);applyLang()};
+$('langEn').onclick=()=>{lang='en';localStorage.setItem('a320_lang',lang);applyLang()};
+
+function bank(){
+  const mode=$('bankMode').value, max=({normal:67,alpha:45,high:40})[mode], req=+$('bankRange').value, a=clamp(req,-max,max);
+  $('bankRequest').textContent=req+'°'; $('bankSvg').textContent=a+'°';
+  $('bankHorizon').setAttribute('transform',`rotate(${-a} 165 145)`);
+  $('bankStatus').textContent=i18n[lang].bankStatus(a,max,a!==req);
+}
+$('bankRange').oninput=bank; $('bankMode').onchange=bank;
+$('release').onclick=()=>{const m=$('bankMode').value; $('bankRange').value = m==='high'?0:clamp(+$('bankRange').value,-33,33); bank();};
+$('bankReset').onclick=()=>{$('bankRange').value=55; $('bankMode').value='normal'; bank();};
+
+function pitch(){
+  const c=$('config').value, low=$('lowSpeed').checked, max=(c==='full'?25:30)-(low?5:0), p=+$('pitchRange').value,g=+$('gRange').value,pAct=clamp(p,-15,max),gAct=clamp(g,c==='clean'?-1:0,c==='clean'?2.5:2);
+  $('pitchRequest').textContent=p+'°'; $('gRequest').textContent=g.toFixed(1)+' g'; $('pitchSvg').textContent=pAct+'°';
+  $('planePitch').setAttribute('transform',`rotate(${-pAct} 160 95)`); $('pitchStatus').textContent=i18n[lang].pitchStatus(pAct,gAct);
+}
+['config','lowSpeed','pitchRange','gRange'].forEach(id=>$(id).oninput=pitch);
+
+function aoa(){
+  const stick=+$('alphaStick').value, aoaValue=+$('aoaValue').value, active=$('aoaStage').value==='active';
+  $('alphaInput').textContent=stick+'%'; $('aoaValueOut').textContent=aoaValue;
+  const speed=Math.round(230 - aoaValue*1.7);
+  $('aoaSpeedRead').textContent=speed+' kt';
+  const speedPos=clamp((230-speed)/(230-110)*78+8,8,86);
+  $('aoaSpeedDot').style.left=speedPos+'%';
+  const x = 80 + aoaValue*2.0; const y = 112 - Math.min(aoaValue,70)*0.8 + Math.max(0,aoaValue-70)*1.6;
+  $('aoaDot').setAttribute('cx',clamp(x,80,298)); $('aoaDot').setAttribute('cy',clamp(y,34,128));
+  let zone = i18n[lang].aoaZone2; if(stick===0) zone=i18n[lang].aoaZone1; else if(stick>95) zone=i18n[lang].aoaZone3;
+  $('aoaStatus').textContent = active ? i18n[lang].aoaStatusActive(stick,zone,speed) : i18n[lang].aoaStatusNormal(aoaValue,speed);
+}
+$('aoaStage').onchange=aoa; $('alphaStick').oninput=aoa; $('aoaValue').oninput=aoa;
+
+let floor=0;
+function floorFmaCells(c1,c2,c3){$('floorFma').innerHTML=`<span>${c1}</span><span>${c2}</span><span>${c3}</span>`}
+function floorUpdate(){
+  if(floor===0) floorFmaCells('SPEED','V/S','NAV');
+  if(floor===1) floorFmaCells('A.FLOOR','V/S','NAV');
+  if(floor===2) floorFmaCells('TOGA LK','V/S','NAV');
+  if(floor===3) floorFmaCells('MAN THR','V/S','NAV');
+  $('floorStatus').textContent = i18n[lang]['floorState'+floor];
+  $('floorOff').disabled = floor!==1; $('floorID').disabled = floor!==2; $('floorRearm').disabled = floor!==3;
+}
+function floorAvail(){
+  const unavailable=['afGround','afAlt','afFail','afOEI','afHeld','afMach'].some(id=>$(id).checked);
+  $('afAvail').textContent = unavailable ? i18n[lang].afInop : ($('afOff').checked?i18n[lang].afAvailOff:i18n[lang].afAvail);
+  $('afAvail').classList.toggle('warn',unavailable); $('floorOn').disabled=unavailable;
+}
+$('floorOn').onclick=()=>{floor=1;floorUpdate()}; $('floorOff').onclick=()=>{if(floor===1){floor=2;floorUpdate()}};
+$('floorID').onclick=()=>{if(floor===2){floor=3;floorUpdate()}}; $('floorRearm').onclick=()=>{if(floor===3){floor=0;floorUpdate()}}; $('floorReset').onclick=()=>{floor=0;floorUpdate()};
+['afGround','afAlt','afFail','afOEI','afHeld','afMach','afOff'].forEach(id=>$(id).onchange=floorAvail);
+
+function overspeed(){
+  const ias=+$('overSpeed').value, mach=(+$('overMach').value).toFixed(3); $('overSpeedOut').textContent=ias+' kt'; $('overMachOut').textContent=mach;
+  const pos=clamp((ias-320)/(380-320)*250+20,20,270); $('overDot').style.bottom=pos+'px';
+  let txt = i18n[lang].overNormal(ias,mach);
+  if(ias>=365 || +mach>=0.86) txt = i18n[lang].overAp(ias,mach);
+  else if(ias>=356 || +mach>=0.830) txt = i18n[lang].overHsp(ias,mach);
+  else if(ias>=354 || +mach>=0.826) txt = i18n[lang].overWarn(ias,mach);
+  else if(ias>350 || +mach>0.82) txt = i18n[lang].overVmo(ias,mach);
+  $('overStatus').textContent=txt;
+}
+$('overSpeed').oninput=overspeed; $('overMach').oninput=overspeed;
+
+let fdHidden=false, apOn=true;
+function fd(){
+  const pitch=+$('fdPitch').value, bank=+$('fdBank').value;
+  if(pitch>25 || pitch<-13 || Math.abs(bank)>45){fdHidden=true; apOn=false;}
+  else if(pitch<=22 && pitch>=-10 && Math.abs(bank)<40){fdHidden=false;}
+  $('fdPitchVal').textContent=pitch+'°'; $('fdBankVal').textContent=bank+'°'; $('fdPitchBank').textContent=`Pitch ${pitch}° · Bank ${bank}°`;
+  $('fdSky').setAttribute('transform',`rotate(${-bank} 180 140) translate(0 ${pitch*2.3})`); $('fdBars').setAttribute('visibility',fdHidden?'hidden':'visible');
+  $('fdStatus').textContent=i18n[lang].fdStatus(apOn,!fdHidden);
+}
+$('fdPitch').oninput=fd; $('fdBank').oninput=fd; $('fdReset').onclick=()=>{fdHidden=false;apOn=true;$('fdPitch').value=0;$('fdBank').value=0;fd();};
+
+const lawRows=[
+ ['Load Factor Limitation',1,1,1,0],['Pitch Attitude Protection',1,0,0,0],['Bank Angle Protection',1,0,0,0],['High AOA Protection',1,0,0,0],['High Speed Protection',1,0,0,0],['Alpha Floor (if other conditions met)',1,0,0,0],['Low / High Speed Stability',0,1,0,0],['Autotrim in flight',1,1,1,0]
+];
+function laws(){
+  const idx=+$('law').value+1; $('lawTable').innerHTML=lawRows.map(r=>`<tr><td>${r[0]}</td><td class="${r[idx]?'yes':'no'}">${r[idx]?i18n[lang].lawsYes:i18n[lang].lawsNo}</td></tr>`).join('');
+}
+$('law').onchange=laws;
+
+const scenarios=[
+ {before:['THR CLB','OP CLB','NAV'],after:['SPEED','V/S +1500','NAV'],changed:[0,1],limit:false},
+ {before:['THR IDLE','OP DES','NAV'],after:['SPEED','V/S −1000','NAV'],changed:[0,1],limit:false},
+ {before:['THR CLB','CLB','NAV'],after:['THR CLB','OP CLB','HDG'],changed:[1,2],limit:false},
+ {before:['THR IDLE','DES','NAV'],after:['SPEED','V/S −1000','HDG'],changed:[0,1,2],limit:false},
+ {before:['SPEED','ALT*','NAV'],after:['SPEED','V/S +1500','NAV'],changed:[1],limit:false},
+ {before:['SPEED','G/S','LOC'],after:['SPEED','V/S −1000','LOC'],changed:[1],limit:false},
+ {before:['THR CLB','OP CLB','NAV'],after:['SPEED','—','—'],changed:[0,1,2],limit:false},
+ {before:['THR IDLE','OP DES','NAV'],after:['SPEED','—','—'],changed:[0,1,2],limit:false},
+ {before:['SPEED','V/S +3000','NAV'],after:['SPEED','V/S +3000','NAV'],changed:[1],limit:true},
+ {before:['SPEED','V/S −4000','NAV'],after:['SPEED','V/S −4000','NAV'],changed:[1],limit:true}
  ];
- let triggered=false;
- function mr(){const sc=scenarios[+document.getElementById('mrScenario').value],preset=triggered&&sc.vs&&document.getElementById('mrPreset').checked,values=(triggered?sc.after:sc.before).slice();if(preset)values[1]='V/S −1500';const fma=document.getElementById('mrFma');fma.replaceChildren(...values.map((value,index)=>{const span=document.createElement('span');span.textContent=value;if(triggered&&sc.changed.includes(index))span.className=sc.limit?'limit':'changed';return span}));document.getElementById('mrStatus').textContent=triggered?sc.desc+(preset?' Внимание: старый preset −1500 использован вместо текущей V/S.':''):'Исходный режим; нажми кнопку для демонстрации.';}
- document.getElementById('mrScenario').onchange=()=>{triggered=false;mr()};document.getElementById('mrPreset').onchange=mr;document.getElementById('mrTrigger').onclick=()=>{triggered=true;mr()};document.getElementById('mrReset').onclick=()=>{triggered=false;document.getElementById('mrPreset').checked=false;mr()};mr();
+ let mrTrig=false;
+ function mr(){
+   const sc=scenarios[+$('mrScenario').value]; const usePreset = mrTrig && (+$('mrScenario').value===0 || +$('mrScenario').value===1) && $('mrPreset').checked;
+   const vals=(mrTrig?sc.after:sc.before).slice(); if(usePreset) vals[1]= (+$('mrScenario').value===0 ? 'V/S −1500' : 'V/S +1500');
+   $('mrFma').innerHTML = vals.map((v,i)=>`<span class="${mrTrig && sc.changed.includes(i)?(sc.limit?'limit':'changed'):''}">${v}</span>`).join('');
+   $('mrStatus').textContent = !mrTrig ? i18n[lang].mrDefault : (sc.limit?i18n[lang].mrLimited:i18n[lang].mrReverted);
+ }
+ $('mrScenario').onchange=()=>{mrTrig=false;mr()}; $('mrPreset').onchange=mr; $('mrTrigger').onclick=()=>{mrTrig=true;mr()}; $('mrReset').onclick=()=>{mrTrig=false;$('mrPreset').checked=false;mr()};
+
+const flashcards=[
+ {ru:['Пять основных Flight Envelope Protections?','Load Factor Limitation, Pitch Attitude Protection, Bank Angle Protection, High AOA Protection, High Speed Protection.'],en:['The five basic Flight Envelope Protections?','Load Factor Limitation, Pitch Attitude Protection, Bank Angle Protection, High AOA Protection, and High Speed Protection.']},
+ {ru:['Load factor limits clean?','−1 to +2.5 g.'],en:['Load factor limits clean?','−1 to +2.5 g.']},
+ {ru:['Load factor limits with slats/flaps extended?','0 to +2 g.'],en:['Load factor limits with slats/flaps extended?','0 to +2 g.']},
+ {ru:['Pitch limits in CONF 0–3 and FULL?','CONF 0–3: up to +30°, low speed +25°, down −15°. FULL: +25°, low speed +20°, down −15°.'],en:['Pitch limits in CONF 0–3 and FULL?','CONF 0–3: up to +30°, low speed +25°, down −15°. FULL: +25°, low speed +20°, down −15°.']},
+ {ru:['Maximum roll rate in Normal Law?','15°/s.'],en:['Maximum roll rate in Normal Law?','15°/s.']},
+ {ru:['What happens when you release sidestick at 55° bank in Normal Law?','The aircraft returns toward 33° bank.'],en:['What happens when you release the sidestick at 55° bank in Normal Law?','The aircraft returns toward 33° bank.']},
+ {ru:['Bank limit during α PROT and HSP?','45° in α PROT and 40° in HSP on a common standard.'],en:['Bank limit during α PROT and HSP?','45° in α PROT and 40° in HSP on a common standard.']},
+ {ru:['What does sidestick command after α PROT?','AOA demand instead of load factor demand.'],en:['What does the sidestick command after α PROT?','AOA demand instead of load factor demand.']},
+ {ru:['Neutral sidestick during Alpha Prot corresponds to what?','α PROT.'],en:['Neutral sidestick during Alpha Prot corresponds to what?','α PROT.']},
+ {ru:['Full aft sidestick during Alpha Prot corresponds to what?','α MAX.'],en:['Full aft sidestick during Alpha Prot corresponds to what?','α MAX.']},
+ {ru:['Alpha Floor belongs to what?','To A/THR logic, not directly to the basic EFCS protections.'],en:['Alpha Floor belongs to what?','It belongs to A/THR logic, not directly to the basic EFCS protections.']},
+ {ru:['Difference between A.FLOOR and TOGA LK?','A.FLOOR means the condition is active and TOGA is commanded. TOGA LK means the condition is gone, but TOGA remains latched.'],en:['Difference between A.FLOOR and TOGA LK?','A.FLOOR means the condition is active and TOGA is commanded. TOGA LK means the condition is gone, but TOGA remains latched.']},
+ {ru:['How do you typically recover from TOGA LK?','After stabilizing the situation, press instinctive disconnect briefly, manually set the required thrust, then re-engage A/THR if needed according to FCOM.'],en:['How do you typically recover from TOGA LK?','After stabilizing the situation, briefly press instinctive disconnect, manually set the required thrust, then re-engage A/THR if needed according to FCOM.']},
+ {ru:['What if instinctive disconnect is held for more than 15 s on the classic standard?','A/THR and Alpha Floor are lost for the remainder of the flight.'],en:['What if instinctive disconnect is held for more than 15 s on the classic standard?','A/THR and Alpha Floor are lost for the remainder of the flight.']},
+ {ru:['VMO / MMO?','350 kt / 0.82.'],en:['VMO / MMO?','350 kt / 0.82.']},
+ {ru:['Overspeed warning threshold?','Typically VMO + 4 kt and MMO + 0.006, i.e. 354 kt / 0.826 if VMO/MMO is 350 / 0.82.'],en:['Overspeed warning threshold?','Typically VMO + 4 kt and MMO + 0.006, i.e. 354 kt / 0.826 if VMO/MMO is 350 / 0.82.']},
+ {ru:['Typical HSP marker and AP disconnect training values?','HSP marker around 356 kt / M0.83; AP disconnect around 365 kt / M0.86.'],en:['Typical HSP marker and AP disconnect training values?','HSP marker around 356 kt / M0.83; AP disconnect around 365 kt / M0.86.']},
+ {ru:['Is HSP a hard limiter exactly at VMO/MMO?','No. It limits the excursion and drives the aircraft back toward the protected envelope.'],en:['Is HSP a hard limiter exactly at VMO/MMO?','No. It limits the excursion and drives the aircraft back toward the protected envelope.']},
+ {ru:['When do FD bars disappear and return in pitch up?','Disappear above +25°, return at or below +22°.'],en:['When do FD bars disappear and return in pitch up?','They disappear above +25° and return at or below +22°.']},
+ {ru:['When do FD bars disappear and return in pitch down?','Disappear below −13°, return at or above −10°.'],en:['When do FD bars disappear and return in pitch down?','They disappear below −13° and return at or above −10°.']},
+ {ru:['When do FD bars disappear and return in bank?','Disappear above 45° bank, return below 40° bank.'],en:['When do FD bars disappear and return in bank?','They disappear above 45° bank and return below 40° bank.']},
+ {ru:['What is a mode reversion?','An automatic change to another mode when the previously active mode is no longer compatible with the selected target or flight conditions.'],en:['What is a mode reversion?','An automatic change to another mode when the previously active mode is no longer compatible with the selected target or flight conditions.']},
+ {ru:['Typical open climb/descent reversion?','A/THR changes to SPEED and vertical mode typically reverts to V/S or FPA.'],en:['Typical open climb/descent reversion?','A/THR changes to SPEED and the vertical mode typically reverts to V/S or FPA.']},
+ {ru:['Managed CLB loses NAV — what is typical?','CLB reverts to OP CLB and NAV reverts to HDG/TRK.'],en:['Managed CLB loses NAV — what is typical?','CLB reverts to OP CLB and NAV reverts to HDG/TRK.']},
+ {ru:['Managed DES loses NAV — what is typical?','DES typically reverts to V/S or FPA and lateral mode to HDG/TRK.'],en:['Managed DES loses NAV — what is typical?','DES typically reverts to V/S or FPA and the lateral mode to HDG/TRK.']},
+ {ru:['What is the Airbus concern with the 45-second memory window?','A reversion may capture a previously preselected V/S target rather than the crew’s expected current path.'],en:['What is the Airbus concern with the 45-second memory window?','A reversion may capture a previously preselected V/S target rather than the crew’s expected current path.']},
+ {ru:['What remains in classic Alternate Law?','Load factor limitation always; with reduced protections, low-speed and high-speed stability are also available.'],en:['What remains in classic Alternate Law?','Load factor limitation always; with reduced protections, low-speed and high-speed stability are also available.']},
+ {ru:['What is the difference between stability and protection?','Stability can be overridden by pilot input; protection limits or reshapes the command.'],en:['What is the difference between stability and protection?','Stability can be overridden by pilot input, while protection limits or reshapes the command.']}
+];
+let qi=0, order=flashcards.map((_,i)=>i);
+function quiz(){ const q=flashcards[order[qi]][lang]; $('question').textContent=q[0]; $('answer').textContent=q[1]; $('answer').hidden=true; $('reveal').textContent=t('quiz.reveal'); $('quizCount').textContent=i18n[lang].quizCounter(qi+1,flashcards.length); $('quizProgress').style.width=((qi+1)/flashcards.length*100)+'%'; $('prev').disabled=qi===0; }
+$('prev').onclick=()=>{qi=Math.max(0,qi-1);quiz()}; $('next').onclick=()=>{qi=(qi+1)%flashcards.length;quiz()}; $('reveal').onclick=()=>{$('answer').hidden=!$('answer').hidden; $('reveal').textContent=$('answer').hidden?t('quiz.reveal'):(lang==='ru'?'Скрыть ответ':'Hide answer');}; $('shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]];} qi=0; quiz();};
+
+function updateAll(){bank(); pitch(); aoa(); floorAvail(); floorUpdate(); overspeed(); fd(); laws(); mr(); quiz();}
+updateAll(); applyLang();
+</script>
+
+<script>
+(function(){
+  const status=$('offlineStatus'), help=$('installHelp'), instructions=$('installInstructions');
+  help.onclick=()=>{instructions.hidden=!instructions.hidden; help.setAttribute('aria-expanded',String(!instructions.hidden));};
+  const ready=()=>{status.textContent=i18n[lang].offlineReady;};
+  if('serviceWorker' in navigator && window.isSecureContext){
+    navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(ready).catch(()=>{status.textContent=i18n[lang].offlineFail;});
+  }else{status.textContent=i18n[lang].offlineLocal;}
+  if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true){help.hidden=true;}
 })();
-</script></body></html>
+</script>
+</body>
+</html>
